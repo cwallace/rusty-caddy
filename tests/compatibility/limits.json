@@ -1,0 +1,178 @@
+[
+  {
+    "name": "Caddy duration '2s'",
+    "server": {
+      "read_header_timeout": "2s",
+      "read_timeout": "2s",
+      "write_timeout": "2s",
+      "idle_timeout": "2s"
+    },
+    "routes": [
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "ok"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {}
+    ]
+  },
+  {
+    "name": "Caddy duration '2000ms'",
+    "server": {
+      "read_header_timeout": "2000ms",
+      "read_timeout": "2000ms",
+      "write_timeout": "2000ms",
+      "idle_timeout": "2000ms"
+    },
+    "routes": [
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "ok"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {}
+    ]
+  },
+  {
+    "name": "Caddy duration 2000000000",
+    "server": {
+      "read_header_timeout": 2000000000,
+      "read_timeout": 2000000000,
+      "write_timeout": 2000000000,
+      "idle_timeout": 2000000000
+    },
+    "routes": [
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "ok"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {}
+    ]
+  },
+  {
+    "name": "Caddy duration '1m0.5s'",
+    "server": {
+      "read_header_timeout": "1m0.5s",
+      "read_timeout": "1m0.5s",
+      "write_timeout": "1m0.5s",
+      "idle_timeout": "1m0.5s"
+    },
+    "routes": [
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "ok"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {}
+    ]
+  },
+  {
+    "name": "Caddy duration '1d'",
+    "server": {
+      "read_header_timeout": "1d",
+      "read_timeout": "1d",
+      "write_timeout": "1d",
+      "idle_timeout": "1d"
+    },
+    "routes": [
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "ok"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {}
+    ]
+  },
+  {
+    "name": "Caddy duration '-1s'",
+    "server": {
+      "read_header_timeout": "-1s",
+      "read_timeout": "-1s",
+      "write_timeout": "-1s",
+      "idle_timeout": "-1s"
+    },
+    "routes": [
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "ok"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {}
+    ]
+  },
+  {
+    "name": "Caddy duration 0",
+    "server": {
+      "read_header_timeout": 0,
+      "read_timeout": 0,
+      "write_timeout": 0,
+      "idle_timeout": 0
+    },
+    "routes": [
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "ok"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {}
+    ]
+  },
+  {
+    "name": "Caddy duration '0'",
+    "server": {
+      "read_header_timeout": "0",
+      "read_timeout": "0",
+      "write_timeout": "0",
+      "idle_timeout": "0"
+    },
+    "routes": [
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "ok"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {}
+    ]
+  }
+]

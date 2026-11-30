@@ -62,6 +62,6 @@ A feature is complete only when its contract, fixtures, implementation, and docu
 
 ## Current evidence and limits
 
-The first differential corpus covers literal responses, method routing, headers, bodyless statuses, and HEAD behavior. It excludes Date, product identity, and transfer framing. It does not run Caddy's full upstream test suite, demonstrate full protocol conformance, establish performance parity, or authorize production replacement.
+The differential corpus covers literal responses, path/host/method routing, normalization and escaping, headers, bodyless statuses, and HEAD behavior. A separate socket suite checks configured limits, malformed requests, body draining and reuse, Expect handling, and stalled clients. Property tests cover matcher invariants and arbitrary config/pattern input. These checks do not run Caddy's full upstream suite, demonstrate full protocol conformance, establish performance parity, or authorize production replacement.
 
-The current preview has no configurable connection quotas, header/read/idle deadlines, access log pipeline, reload system, or production hardening. These are explicit roadmap work. Keep the example on loopback while developing.
+The routing/resource milestone adds a shared connection cap, header/read/write/idle deadlines, optional JSON access logs, numeric runtime counters, and a bounded open-loop baseline runner. Benchmarks are low-load smoke observations rather than capacity or tail-latency guarantees. The preview still lacks reload, proxying, TLS, full Caddy logging/metrics compatibility, and production qualification. Keep the example on loopback while developing.

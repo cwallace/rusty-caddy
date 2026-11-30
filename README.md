@@ -33,12 +33,20 @@ This initial checkout also has an ignored local toolchain in `.tools`. On macOS/
 
 - A strict subset of Caddy JSON configuration, provisioned before any listeners start.
 - Multiple HTTP/1 TCP listeners and servers with atomic listener startup.
-- Ordered routes with HTTP method matcher sets.
+- Ordered routes with method, exact/wildcard host, and normalized/escaped path matcher sets.
 - Literal `static_response` bodies, statuses, and repeated response headers.
 - HEAD responses and suppression of bodies for 204/304 responses.
 - `run`, `validate`, `--help`, and `--version` commands.
+- Caddy-compatible header budgets and header/read/write/idle deadlines.
+- Shared connection admission cap, owned connection tasks, access logs, and runtime counters.
 
 See the [exact compatibility contract](docs/compatibility.md), [migration research and decisions](docs/migration-strategy.md), and [roadmap](docs/roadmap.md).
+
+For routing patterns, timeout settings, and the Rust-specific connection cap, see [routing and resource limits](docs/routing-resource-limits.md). For example:
+
+```sh
+RUST_LOG=info ./scripts/cargo.sh run --locked -- run --config examples/routing.json --max-connections 128 --access-log --log-json
+```
 
 ## Development checks
 
@@ -61,11 +69,15 @@ The reference is pinned in [upstream.json](upstream.json): Caddy v2.11.9 at comm
 cargo build --locked
 python3 scripts/fetch-caddy.py
 python3 scripts/compatibility.py --caddy .tools/caddy-v2.11.9
+python3 scripts/protocol.py --caddy .tools/caddy-v2.11.9
+python3 scripts/observability.py
 ```
 
 The download helper verifies a checked-in SHA-512 digest and supports macOS arm64 and Linux amd64. On other platforms, supply your own v2.11.9 binary. The Python 3 harness starts isolated loopback processes, compares HTTP results, checks graceful termination, and cleans them up. It does not send traffic to an existing Caddy instance.
 
 These fixtures demonstrate a small supported subset. They are not a measurement of total Caddy compatibility.
+
+Property tests exercise matcher invariants and arbitrary config/pattern inputs. The socket suite checks malformed requests, parser budgets, uploads, connection reuse, and deadline behavior. A reproducible, bounded load generator and initial observations are in [benchmarks](benchmarks/README.md).
 
 ## Structure
 

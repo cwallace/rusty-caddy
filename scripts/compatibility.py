@@ -5,6 +5,7 @@ import argparse
 from contextlib import contextmanager
 import http.client
 import json
+import os
 from pathlib import Path
 import socket
 import subprocess
@@ -16,7 +17,7 @@ VERSION = "v2.11.9"
 
 
 @contextmanager
-def running(binary, routes):
+def running(binary, routes, server_settings=None, extra_args=(), details=False):
     with socket.socket() as reservation:
         reservation.bind(("127.0.0.1", 0))
         port = reservation.getsockname()[1]
@@ -28,13 +29,15 @@ def running(binary, routes):
             "routes": routes,
         }}}},
     }
+    config["apps"]["http"]["servers"]["compatibility"].update(server_settings or {})
     with tempfile.TemporaryDirectory(prefix="rusty-caddy-compat-") as directory:
         path = Path(directory) / "config.json"
         path.write_text(json.dumps(config), encoding="utf-8")
         with tempfile.TemporaryFile(mode="w+b") as logs:
             process = subprocess.Popen(
-                [str(binary), "run", "--config", str(path)],
+                [str(binary), "run", "--config", str(path), *extra_args],
                 stdout=logs, stderr=logs, cwd=directory,
+                env={**os.environ, "RUST_LOG": "info", "XDG_CONFIG_HOME": str(Path(directory) / "config"), "XDG_DATA_HOME": str(Path(directory) / "data")},
             )
             try:
                 deadline = time.monotonic() + 10
@@ -49,7 +52,7 @@ def running(binary, routes):
                         if time.monotonic() >= deadline:
                             raise TimeoutError(f"{binary} did not start")
                         time.sleep(0.02)
-                yield port
+                yield (port, process, logs) if details else port
             finally:
                 if process.poll() is None:
                     process.terminate()
@@ -67,7 +70,7 @@ def running(binary, routes):
 def request(port, case):
     connection = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
     try:
-        connection.request(case.get("method", "GET"), case.get("path", "/"))
+        connection.request(case.get("method", "GET"), case.get("path", "/"), body=case.get("body"), headers=case.get("request_headers", {}))
         response = connection.getresponse()
         # Server identity, Date, and HTTP framing are intentionally excluded.
         selected = {name.lower() for name in case.get("headers", [])} | {"content-type"}
@@ -90,10 +93,13 @@ def main():
     version = subprocess.check_output([str(caddy), "version"], text=True, timeout=5).split()[0]
     if version != VERSION:
         raise SystemExit(f"Expected Caddy {VERSION}, found {version}")
-    fixtures = json.loads((ROOT / "tests/compatibility/cases.json").read_text())
+    fixtures = []
+    for fixture_file in sorted((ROOT / "tests/compatibility").glob("*.json")):
+        fixtures.extend(json.loads(fixture_file.read_text()))
     count = 0
     for fixture in fixtures:
-        with running(caddy, fixture["routes"]) as reference, running(rusty, fixture["routes"]) as candidate:
+        settings = fixture.get("server", {})
+        with running(caddy, fixture["routes"], settings) as reference, running(rusty, fixture["routes"], settings) as candidate:
             for case in fixture["requests"]:
                 expected, actual = request(reference, case), request(candidate, case)
                 if actual != expected:

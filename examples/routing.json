@@ -1,0 +1,21 @@
+{
+  "admin": { "disabled": true },
+  "apps": { "http": { "servers": { "routing": {
+    "listen": ["127.0.0.1:8080"],
+    "automatic_https": { "disable": true },
+    "max_header_bytes": 16384,
+    "read_header_timeout": "10s",
+    "read_timeout": "30s",
+    "read_idle_timeout": "5s",
+    "write_timeout": "30s",
+    "write_idle_timeout": "5s",
+    "idle_timeout": "30s",
+    "routes": [
+      {
+        "match": [{ "host": ["localhost", "127.0.0.1"], "path": ["/api/*"], "method": ["GET", "HEAD"] }],
+        "handle": [{ "handler": "static_response", "body": "API route\n" }]
+      },
+      { "handle": [{ "handler": "static_response", "status_code": 404, "body": "Not found\n" }] }
+    ]
+  } } } }
+}

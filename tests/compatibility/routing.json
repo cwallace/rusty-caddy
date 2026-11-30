@@ -1,0 +1,769 @@
+[
+  {
+    "name": "exact path normalization",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/private/"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/private/"
+      },
+      {
+        "path": "/PRIVATE/"
+      },
+      {
+        "path": "//private///"
+      },
+      {
+        "path": "/a/../private/"
+      },
+      {
+        "path": "/%70rivate/"
+      },
+      {
+        "path": "/private"
+      },
+      {
+        "path": "/private/./"
+      },
+      {
+        "path": "/public?next=/private/"
+      },
+      {
+        "path": "/%2e%2e/private/"
+      },
+      {
+        "path": "/private%2f"
+      }
+    ]
+  },
+  {
+    "name": "prefix wildcard",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/foo*"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/foo"
+      },
+      {
+        "path": "/foo/"
+      },
+      {
+        "path": "/foobar"
+      },
+      {
+        "path": "/foo/bar"
+      },
+      {
+        "path": "/FOO%2fbar"
+      },
+      {
+        "path": "/barfoo"
+      }
+    ]
+  },
+  {
+    "name": "directory prefix",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/foo/*"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/foo"
+      },
+      {
+        "path": "/foo/"
+      },
+      {
+        "path": "/foo/a/b"
+      },
+      {
+        "path": "/foobar"
+      },
+      {
+        "path": "/foo%2Fa"
+      }
+    ]
+  },
+  {
+    "name": "middle glob",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/accounts/*/info"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/accounts/bob/info"
+      },
+      {
+        "path": "/accounts/a/b/info"
+      },
+      {
+        "path": "/accounts//info"
+      },
+      {
+        "path": "/accounts/a%2fb/info"
+      },
+      {
+        "path": "/accounts/bob/info/"
+      }
+    ]
+  },
+  {
+    "name": "suffix and substring",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "*.txt",
+              "*/needle/*"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/foo.txt"
+      },
+      {
+        "path": "/a/b.TXT"
+      },
+      {
+        "path": "/hay/needle/thread"
+      },
+      {
+        "path": "/needle"
+      },
+      {
+        "path": "/foo.json"
+      }
+    ]
+  },
+  {
+    "name": "question glob",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/x/?/z"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/x/a/z"
+      },
+      {
+        "path": "/x/%C3%A9/z"
+      },
+      {
+        "path": "/x/aa/z"
+      },
+      {
+        "path": "/x/a/b/z"
+      }
+    ]
+  },
+  {
+    "name": "preserved double slash pattern",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/a//b"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/a//b"
+      },
+      {
+        "path": "/a/b"
+      },
+      {
+        "path": "/a///b"
+      },
+      {
+        "path": "/a//x/../b"
+      }
+    ]
+  },
+  {
+    "name": "escaped slash pattern",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/foo%2fbar"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/foo%2Fbar"
+      },
+      {
+        "path": "/foo/bar"
+      },
+      {
+        "path": "/foo%2fbarbaz"
+      },
+      {
+        "path": "/%66oo%2fbar"
+      },
+      {
+        "path": "/foo%252fbar"
+      }
+    ]
+  },
+  {
+    "name": "escaped wildcard",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/bands/%*/"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/bands/AC%2fDC/"
+      },
+      {
+        "path": "/bands/AC/DC/"
+      },
+      {
+        "path": "/bands/abc/"
+      },
+      {
+        "path": "/bands/a%20b/"
+      }
+    ]
+  },
+  {
+    "name": "encoded percent and literal case",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/percent%25x",
+              "/literal%41"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/percent%25x"
+      },
+      {
+        "path": "/percent%2525x"
+      },
+      {
+        "path": "/literal%41"
+      },
+      {
+        "path": "/literalA"
+      },
+      {
+        "path": "/literal%61"
+      }
+    ]
+  },
+  {
+    "name": "unicode lowercase",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": [
+              "/caf\u00e9",
+              "/i"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/CAF%C3%89"
+      },
+      {
+        "path": "/caf%C3%A9"
+      },
+      {
+        "path": "/%C4%B0"
+      },
+      {
+        "path": "/I"
+      }
+    ]
+  },
+  {
+    "name": "exact host port and case",
+    "routes": [
+      {
+        "match": [
+          {
+            "host": [
+              "example.com",
+              "::1"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "request_headers": {
+          "Host": "example.com"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "EXAMPLE.COM:8080"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "example.com."
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "foo.example.com"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "[::1]:8080"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "[::1]"
+        }
+      }
+    ]
+  },
+  {
+    "name": "host whole label wildcard",
+    "routes": [
+      {
+        "match": [
+          {
+            "host": [
+              "*.example.com",
+              "internal.*"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "request_headers": {
+          "Host": "foo.example.com"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "a.b.example.com"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "example.com"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "FOO.EXAMPLE.COM:80"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "internal.test"
+        }
+      },
+      {
+        "request_headers": {
+          "Host": "internal.a.b"
+        }
+      }
+    ]
+  },
+  {
+    "name": "AND and OR composition",
+    "routes": [
+      {
+        "match": [
+          {
+            "host": [
+              "example.com"
+            ],
+            "path": [
+              "/private/*"
+            ],
+            "method": [
+              "get"
+            ]
+          },
+          {
+            "host": [
+              "other.test"
+            ],
+            "path": [
+              "/public"
+            ]
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/private/a",
+        "method": "GET",
+        "request_headers": {
+          "Host": "example.com"
+        }
+      },
+      {
+        "path": "/private/a",
+        "method": "POST",
+        "request_headers": {
+          "Host": "example.com"
+        }
+      },
+      {
+        "path": "/private/a",
+        "method": "GET",
+        "request_headers": {
+          "Host": "evil.test"
+        }
+      },
+      {
+        "path": "/public",
+        "method": "POST",
+        "request_headers": {
+          "Host": "other.test"
+        }
+      },
+      {
+        "path": "/public",
+        "method": "GET",
+        "request_headers": {
+          "Host": "example.com"
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty matcher lists",
+    "routes": [
+      {
+        "match": [
+          {
+            "path": []
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/"
+      }
+    ]
+  },
+  {
+    "name": "empty host matcher",
+    "routes": [
+      {
+        "match": [
+          {
+            "host": []
+          }
+        ],
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "matched"
+          }
+        ]
+      },
+      {
+        "handle": [
+          {
+            "handler": "static_response",
+            "body": "fallback"
+          }
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "path": "/"
+      }
+    ]
+  }
+]

@@ -7,9 +7,15 @@
 
 use std::{collections::BTreeMap, collections::HashSet, net::SocketAddr};
 
-use http::{HeaderMap, HeaderName, HeaderValue, Method, StatusCode, header};
+use http::{HeaderMap, HeaderName, HeaderValue, Method, StatusCode, Uri, header};
 use serde::Deserialize;
 use thiserror::Error;
+
+mod limits;
+mod matcher;
+pub use limits::Limits;
+pub use matcher::valid_path;
+use matcher::{Matchers, RawMatchers};
 
 /// Maximum accepted UTF-8 configuration size (one MiB).
 pub const MAX_CONFIG_BYTES: usize = 1024 * 1024;
@@ -43,7 +49,21 @@ impl Config {
 
         let mut addresses = HashSet::new();
         let mut servers = Vec::new();
+        if raw
+            .apps
+            .http
+            .servers
+            .values()
+            .map(|server| server.listen.len())
+            .sum::<usize>()
+            > 64
+        {
+            return Err(invalid(
+                "the preview supports at most 64 listeners per process",
+            ));
+        }
         for (name, raw_server) in raw.apps.http.servers {
+            let limits = Limits::provision(&raw_server.limits)?;
             if !raw_server.automatic_https.disable {
                 return Err(invalid(format!(
                     "server {name}: HTTPS is not implemented; set automatic_https.disable to true"
@@ -81,6 +101,7 @@ impl Config {
                 name,
                 listen,
                 routes,
+                limits,
             });
         }
         Ok(Self { servers })
@@ -103,9 +124,14 @@ pub struct Server {
     name: String,
     listen: Vec<SocketAddr>,
     routes: Vec<Route>,
+    limits: Limits,
 }
 
 impl Server {
+    /// Provisioned transport limits.
+    pub fn limits(&self) -> &Limits {
+        &self.limits
+    }
     /// Configuration map key identifying this server.
     pub fn name(&self) -> &str {
         &self.name
@@ -125,19 +151,23 @@ impl Server {
 /// A route ending in a static response.
 #[derive(Clone, Debug)]
 pub struct Route {
-    matcher_sets: Vec<Option<Vec<Method>>>,
+    matcher_sets: Vec<Matchers>,
     response: StaticResponse,
 }
 
 impl Route {
     /// Match using Caddy's OR between matcher sets and method alternatives.
     pub fn matches(&self, method: &Method) -> bool {
+        self.matches_request(method, &Uri::from_static("/"), "")
+    }
+
+    /// Evaluate AND within a matcher set and OR between sets.
+    pub fn matches_request(&self, method: &Method, uri: &Uri, host: &str) -> bool {
         self.matcher_sets.is_empty()
-            || self.matcher_sets.iter().any(|methods| {
-                methods
-                    .as_ref()
-                    .is_none_or(|methods| methods.contains(method))
-            })
+            || self
+                .matcher_sets
+                .iter()
+                .any(|set| set.matches(method, uri, host))
     }
 
     /// The provisioned terminating response.
@@ -219,6 +249,8 @@ struct RawServer {
     automatic_https: AutoHttps,
     #[serde(default)]
     routes: Vec<RawRoute>,
+    #[serde(flatten)]
+    limits: limits::RawLimits,
 }
 
 #[derive(Debug, Deserialize)]
@@ -232,24 +264,8 @@ struct AutoHttps {
 #[serde(deny_unknown_fields)]
 struct RawRoute {
     #[serde(default, rename = "match")]
-    matcher_sets: Vec<MatcherSet>,
+    matcher_sets: Vec<RawMatchers>,
     handle: Vec<RawHandler>,
-}
-
-#[derive(Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-struct MatcherSet {
-    #[serde(default, deserialize_with = "deserialize_methods")]
-    method: Option<Vec<String>>,
-}
-
-fn deserialize_methods<'de, D>(deserializer: D) -> Result<Option<Vec<String>>, D::Error>
-where
-    D: serde::Deserializer<'de>,
-{
-    // Missing means an empty matcher set. Explicit null must not silently
-    // broaden a configured method matcher into a catch-all route.
-    Vec::<String>::deserialize(deserializer).map(Some)
 }
 
 #[derive(Debug, Deserialize)]
@@ -281,20 +297,7 @@ fn provision_route(raw: RawRoute) -> Result<Route, ConfigError> {
     let matcher_sets = raw
         .matcher_sets
         .into_iter()
-        .map(|matcher| {
-            matcher
-                .method
-                .map(|methods| {
-                    methods
-                        .into_iter()
-                        .map(|method| {
-                            Method::from_bytes(method.as_bytes())
-                                .map_err(|_| invalid("invalid HTTP method"))
-                        })
-                        .collect::<Result<Vec<_>, _>>()
-                })
-                .transpose()
-        })
+        .map(Matchers::provision)
         .collect::<Result<Vec<_>, _>>()?;
 
     let Some(RawHandler::StaticResponse {

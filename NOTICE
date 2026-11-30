@@ -11,5 +11,8 @@ Licensed under the Apache License, Version 2.0.
 Reference revision: v2.11.9 (0d98caea58f794f88e709b1bef2880996a471bca)
 
 The Rust implementation and compatibility fixtures are newly authored.
+crates/caddy-core/src/matcher.rs reimplements the MatchPath, MatchHost, and
+CleanPath algorithms from the pinned Caddy revision in Rust, with explicit
+unsupported-pattern validation and a non-backtracking glob backend.
 No upstream Go source files are distributed in this repository.
 Caddy's name and trademarks belong to their respective owners.

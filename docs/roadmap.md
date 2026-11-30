@@ -16,13 +16,15 @@ Exit: example serves successfully, all required checks pass, and unsupported set
 
 ## 1. Routing and resource boundaries
 
-- [ ] Inventory upstream matcher semantics: exact/glob/escaped paths, hosts, methods, and matcher-set composition.
-- [ ] Add matchers one at a time with differential cases for normalization, percent encoding, case, and ordering.
-- [ ] Add configurable connection limits, header size/read deadlines, idle timeouts, and bounded request handling.
-- [ ] Add structured access logs and basic operational metrics.
-- [ ] Add config/matcher fuzzing, framing/keepalive adversarial tests, cancellation tests, and load baselines.
+- [x] Inventory upstream matcher semantics: exact/glob/escaped paths, hosts, methods, and matcher-set composition.
+- [x] Add matchers one at a time with differential cases for normalization, percent encoding, case, and ordering.
+- [x] Add configurable connection limits, header size/read deadlines, idle timeouts, and bounded request handling.
+- [x] Add structured access logs and basic operational metrics.
+- [x] Add config/matcher property and fuzz-smoke tests, framing/keepalive adversarial tests, cancellation tests, and load baselines.
 
 Exit: documented supported routing agrees with upstream fixtures; limits and malformed traffic are tested; measurements are reproducible.
+
+Implemented scope and exclusions are in [routing-resource-limits.md](routing-resource-limits.md). Verification now includes 112 HTTP fixture requests, 29 raw socket scenarios against the pinned Caddy binary, and 29 Rust tests (including four 512-case property tests). The checked-in baseline is a low-load smoke observation, not performance qualification. IDNA host configuration and bracket/backslash path globs remain explicitly unsupported.
 
 ## 2. Reverse proxy
 
@@ -57,6 +59,7 @@ Exit: feature-specific upstream parity is demonstrated; plugin/source compatibil
 ## 5. Production qualification
 
 - [ ] Independent protocol/security review, fuzz corpus, extended soak/load runs, and dependency/license review.
+- [ ] Continuous coverage-guided fuzzing and native Windows Caddy oracle coverage.
 - [ ] Complete operational docs, build/release provenance, upgrades, and rollback procedures.
 - [ ] Authorized sanitized replay, canary thresholds, and rollback drills against the Go deployment.
 

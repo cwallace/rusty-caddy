@@ -1,0 +1,293 @@
+{
+  "created_utc": "2026-11-30T07:19:44.745653+00:00",
+  "source_tree_sha256": "11567cce70cf871460ae7c2a188f081f81fa06ea2d384082e9438f5c6d14df68",
+  "base_commit": "db53fd4a1acd2761a4b534f9a0ddc6873a7714b2",
+  "environment": {
+    "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_model": "Apple M4",
+    "logical_cpus": 10,
+    "python": "3.15.2",
+    "rust_toolchain": "[toolchain]\nchannel = \"1.100.1\"\nprofile = \"minimal\"\ncomponents = [\"clippy\", \"rustfmt\"]\n"
+  },
+  "reference_version": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+  "binary_sha256": {
+    "caddy": "151fe2febcc0e7baf8a88d2e206953b813975aca3b0e35dd5573d826972caecd",
+    "rusty_caddy_release": "e42d25d87e2a3c169e16354880ef566e7024f9515d75acb4f396403c13ea0a34"
+  },
+  "settings": {
+    "caddy": ".tools/caddy-v2.11.9",
+    "rusty_caddy": "/Users/wallace/Projects/rusty-caddy/target/release/rusty-caddy",
+    "output": "benchmarks/routing-resource-baseline.json",
+    "seconds": 5,
+    "rate": 100,
+    "workers": 16,
+    "repetitions": 3
+  },
+  "results": [
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.994582833023742,
+      "completed_per_second": 100.10846084963173,
+      "latency_ms_including_client_queue": {
+        "p50": 2.73124995874241,
+        "p95": 3.35687497863546,
+        "p99": 4.371582996100187,
+        "p999": 6.428792024962604
+      },
+      "binary": "caddy",
+      "workload": "literal",
+      "repetition": 1,
+      "cpu_seconds_during_load_sample": 0.2,
+      "rss_kib_before_after": [
+        43504,
+        45184
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.993461749982089,
+      "completed_per_second": 100.1309362191056,
+      "latency_ms_including_client_queue": {
+        "p50": 2.3366250097751617,
+        "p95": 3.11970803886652,
+        "p99": 3.5072919563390315,
+        "p999": 5.026792001444846
+      },
+      "binary": "rusty_caddy_release",
+      "workload": "literal",
+      "repetition": 1,
+      "cpu_seconds_during_load_sample": 0.05,
+      "rss_kib_before_after": [
+        4144,
+        4160
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.992568582994863,
+      "completed_per_second": 100.14884957275197,
+      "latency_ms_including_client_queue": {
+        "p50": 2.3395829484798014,
+        "p95": 2.9982500127516687,
+        "p99": 3.2914160401560366,
+        "p999": 3.5665410105139017
+      },
+      "binary": "rusty_caddy_release",
+      "workload": "literal",
+      "repetition": 2,
+      "cpu_seconds_during_load_sample": 0.049999999999999996,
+      "rss_kib_before_after": [
+        4064,
+        4064
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.993720417027362,
+      "completed_per_second": 100.12574959045017,
+      "latency_ms_including_client_queue": {
+        "p50": 2.4136670399457216,
+        "p95": 3.20883298991248,
+        "p99": 3.619167022407055,
+        "p999": 4.80591703671962
+      },
+      "binary": "caddy",
+      "workload": "literal",
+      "repetition": 2,
+      "cpu_seconds_during_load_sample": 0.15,
+      "rss_kib_before_after": [
+        42864,
+        44624
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.993518667004537,
+      "completed_per_second": 100.12979490871416,
+      "latency_ms_including_client_queue": {
+        "p50": 2.3933330085128546,
+        "p95": 3.061167022679001,
+        "p99": 3.324708028230816,
+        "p999": 4.790333041455597
+      },
+      "binary": "caddy",
+      "workload": "literal",
+      "repetition": 3,
+      "cpu_seconds_during_load_sample": 0.13,
+      "rss_kib_before_after": [
+        43024,
+        45456
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.991397499979939,
+      "completed_per_second": 100.17234652259403,
+      "latency_ms_including_client_queue": {
+        "p50": 2.4365829885937274,
+        "p95": 2.9959999956190586,
+        "p99": 3.2875000033527613,
+        "p999": 3.3696669852361083
+      },
+      "binary": "rusty_caddy_release",
+      "workload": "literal",
+      "repetition": 3,
+      "cpu_seconds_during_load_sample": 0.05,
+      "rss_kib_before_after": [
+        4128,
+        4144
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.993529249972198,
+      "completed_per_second": 100.12958270000797,
+      "latency_ms_including_client_queue": {
+        "p50": 2.5483749341219664,
+        "p95": 3.1856249552220106,
+        "p99": 3.477916994597763,
+        "p999": 3.518541983794421
+      },
+      "binary": "caddy",
+      "workload": "routing",
+      "repetition": 1,
+      "cpu_seconds_during_load_sample": 0.16,
+      "rss_kib_before_after": [
+        43392,
+        44784
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.992824084009044,
+      "completed_per_second": 100.1437245909372,
+      "latency_ms_including_client_queue": {
+        "p50": 2.5730839697644114,
+        "p95": 2.9860420036129653,
+        "p99": 3.2444170210510492,
+        "p999": 3.4231250174343586
+      },
+      "binary": "rusty_caddy_release",
+      "workload": "routing",
+      "repetition": 1,
+      "cpu_seconds_during_load_sample": 0.06999999999999999,
+      "rss_kib_before_after": [
+        5040,
+        5040
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.993561708019115,
+      "completed_per_second": 100.12893185980951,
+      "latency_ms_including_client_queue": {
+        "p50": 2.503708004951477,
+        "p95": 3.0873329960741103,
+        "p99": 3.2446670229546726,
+        "p999": 3.366541990544647
+      },
+      "binary": "rusty_caddy_release",
+      "workload": "routing",
+      "repetition": 2,
+      "cpu_seconds_during_load_sample": 0.06,
+      "rss_kib_before_after": [
+        5040,
+        5056
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.992206916969735,
+      "completed_per_second": 100.15610496840134,
+      "latency_ms_including_client_queue": {
+        "p50": 2.4503329768776894,
+        "p95": 3.083749965298921,
+        "p99": 3.534417017363012,
+        "p999": 4.455957969184965
+      },
+      "binary": "caddy",
+      "workload": "routing",
+      "repetition": 2,
+      "cpu_seconds_during_load_sample": 0.12,
+      "rss_kib_before_after": [
+        42608,
+        44480
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.992842292005662,
+      "completed_per_second": 100.1433593848097,
+      "latency_ms_including_client_queue": {
+        "p50": 2.4732090532779694,
+        "p95": 3.2272920361720026,
+        "p99": 3.4380840370431542,
+        "p999": 3.738209023140371
+      },
+      "binary": "caddy",
+      "workload": "routing",
+      "repetition": 3,
+      "cpu_seconds_during_load_sample": 0.15,
+      "rss_kib_before_after": [
+        43552,
+        45424
+      ]
+    },
+    {
+      "offered_requests": 500,
+      "completed_requests": 500,
+      "errors": 0,
+      "dropped_client_arrivals": 0,
+      "elapsed_seconds": 4.992389833030757,
+      "completed_per_second": 100.15243535107962,
+      "latency_ms_including_client_queue": {
+        "p50": 2.3537500528618693,
+        "p95": 2.9505830025300384,
+        "p99": 3.2194170053116977,
+        "p999": 3.4489170066080987
+      },
+      "binary": "rusty_caddy_release",
+      "workload": "routing",
+      "repetition": 3,
+      "cpu_seconds_during_load_sample": 0.05,
+      "rss_kib_before_after": [
+        4960,
+        4960
+      ]
+    }
+  ]
+}

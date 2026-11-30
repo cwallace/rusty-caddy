@@ -62,7 +62,8 @@ fn rejects_unknown_fields_at_every_boundary() {
 fn rejects_unsupported_modules_and_matchers() {
     assert!(parse(config(json!({"handler": "reverse_proxy"}))).is_err());
     let mut value = config(json!({"handler": "static_response"}));
-    value["apps"]["http"]["servers"]["test"]["routes"][0]["match"] = json!([{"path": ["/admin"]}]);
+    value["apps"]["http"]["servers"]["test"]["routes"][0]["match"] =
+        json!([{"unsupported_matcher": ["/admin"]}]);
     assert!(parse(value).is_err());
 }
 
