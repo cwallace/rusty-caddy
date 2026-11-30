@@ -42,6 +42,8 @@ This initial checkout also has an ignored local toolchain in `.tools`. On macOS/
 
 See the [exact compatibility contract](docs/compatibility.md), [migration research and decisions](docs/migration-strategy.md), and [roadmap](docs/roadmap.md).
 
+The [Caddy-to-Rust implementation program](docs/plan/README.md) maps the pinned upstream into 28 subsystems and 170 work packages. Start there for architecture dossiers, shared interface proposals, parallel agent ownership, and behavior-verification gates. [AGENTS.md](AGENTS.md) is the repository entry point for workers; [planning](planning/README.md) documents the dependency-aware queue.
+
 For routing patterns, timeout settings, and the Rust-specific connection cap, see [routing and resource limits](docs/routing-resource-limits.md). For example:
 
 ```sh
@@ -51,6 +53,8 @@ RUST_LOG=info ./scripts/cargo.sh run --locked -- run --config examples/routing.j
 ## Development checks
 
 ```sh
+python3 scripts/plan.py check
+python3 -m unittest discover -s tests/planning -v
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked

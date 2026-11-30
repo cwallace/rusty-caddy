@@ -30,9 +30,9 @@ Pin the upstream tag, source commit, and oracle binary checksums. An upstream up
 
 ### 2. Preserve Caddy's lifecycle boundaries
 
-[Caddy separates its command, configuration core, and modules](https://caddyserver.com/docs/architecture). Mirror those responsibilities with a small workspace. Parse and validate the whole configuration, provision immutable state, bind all listeners, then start accepting requests. On startup failure, drop acquired resources. Eventually reload must prepare a candidate separately and leave the old configuration serving if preparation fails.
+[Caddy separates its command, configuration core, and modules](https://caddyserver.com/docs/architecture). Mirror those responsibilities with a small workspace. The preview parses and validates its supported configuration, binds all listeners, then starts accepting requests; startup failure drops acquired resources. The full lifecycle must characterize provision/start/publication and admin/resource side effects separately. Failed raw-configuration rollback must not be treated as proof that every side effect was undone.
 
-The initial implementation uses a closed handler enum. A Rust module registry can follow when a second handler establishes the actual interface needs. Existing Go plugins cannot run in a Rust process; compatibility here will require rewritten modules, not Go binary compatibility.
+The preview uses a closed handler enum. The implementation program makes a typed module registry, generation/resource ownership, and fallible middleware contracts early prerequisites for parallel feature work. Existing Go plugins cannot run in a Rust process; compatibility here will require rewritten modules, not Go binary compatibility.
 
 ### 3. Reuse established protocol implementations
 
@@ -55,10 +55,12 @@ Every workspace crate inherits `unsafe_code = "forbid"`. This applies to our sou
 3. **Implementation:** validate before serving, keep request state immutable where possible, return contextual errors, and document resource ownership/cancellation.
 4. **Validation:** add focused Rust tests and compare the supported behavior with the pinned Go executable. Test shutdown, cancellation, startup rollback, and error paths appropriate to the change.
 5. **Hardening:** before accepting untrusted traffic for that feature, add fuzz/property tests and malformed-input, resource-limit, and protocol-security cases. A passing happy-path differential suite is insufficient.
-6. **Measurement:** use release binaries, the same config and load generator, and fixed hardware. Record toolchains, source revisions, OS, CPU, concurrency, payloads, warmup, repetitions, throughput, error rate, p50/p95/p99/p99.9 latency, CPU, and RSS. Test sustained load and slow clients; use a load generator that avoids coordinated omission. Agree on acceptable regressions before judging results. No benchmark results exist yet.
+6. **Measurement:** use release binaries, the same config and load generator, and fixed hardware. Record toolchains, source revisions, OS, CPU, concurrency, payloads, warmup, repetitions, throughput, error rate, p50/p95/p99/p99.9 latency, CPU, and RSS. Test sustained load and slow clients; use a load generator that avoids coordinated omission. Agree on acceptable regressions before judging results. The [initial low-load baseline](../benchmarks/README.md) is a smoke observation; realistic capacity, sustained-load and tail-latency qualification remain open.
 7. **Rollout:** only after operational gates pass, replay sanitized traffic in isolation, then use an explicitly authorized canary with error/latency/resource thresholds and an immediate route back to the known Go deployment. Do not shadow writes or certificate issuance. No production rollout is part of the initial setup.
 
 A feature is complete only when its contract, fixtures, implementation, and documented limitations agree. File count and translated lines are not completion criteria.
+
+The [implementation program](plan/README.md) turns these migration principles into subsystem dossiers, interface contracts, exclusive agent packets, and component/composition gates. Its inventories distinguish stock module coverage, non-module facilities, and external behavior dependencies. Proposed APIs and documentation do not claim implemented behavior.
 
 ## Current evidence and limits
 

@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "0d98caea58f794f88e709b1bef2880996a471bca",
+  "components": [
+    {
+      "id": "core-config",
+      "title": "Raw configuration and transactions",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/core-and-security.md#core-config",
+      "upstream_paths": [
+        "caddy.go",
+        "caddy_test.go"
+      ],
+      "proposed_rust_root": "crates/caddy-control/src/config/"
+    },
+    {
+      "id": "module-lifecycle",
+      "title": "Module registry, contexts, and generations",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/core-and-security.md#module-lifecycle",
+      "upstream_paths": [
+        "modules.go",
+        "context.go",
+        "usagepool.go"
+      ],
+      "proposed_rust_root": "crates/caddy-core/src/modules/"
+    },
+    {
+      "id": "listeners",
+      "title": "Listeners, protocols, and reusable resources",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/core-and-security.md#listeners",
+      "upstream_paths": [
+        "listeners.go",
+        "listen.go",
+        "modules/caddyhttp/app.go",
+        "modules/caddyhttp/http2listener.go",
+        "modules/caddyhttp/proxyprotocol",
+        "modules/caddyhttp/httpredirectlistener.go",
+        "modules/caddyhttp/caddyhttp.go"
+      ],
+      "proposed_rust_root": "crates/caddy-http/src/transport/"
+    },
+    {
+      "id": "request-context",
+      "title": "Original request, placeholders, and variables",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#request-context",
+      "upstream_paths": [
+        "replacer.go",
+        "modules/caddyhttp/vars.go",
+        "modules/caddyhttp/server.go",
+        "modules/caddyhttp/map",
+        "modules/caddyhttp/logging/logappend.go"
+      ],
+      "proposed_rust_root": "crates/caddy-http/src/context/"
+    },
+    {
+      "id": "http-engine",
+      "title": "Fallible middleware, bodies, responses, and routes",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/http-and-proxy.md#http-engine",
+      "upstream_paths": [
+        "modules/caddyhttp/caddyhttp.go",
+        "modules/caddyhttp/routes.go",
+        "modules/caddyhttp/responsewriter.go",
+        "modules/caddyhttp/errors.go",
+        "modules/caddyhttp/subroute.go",
+        "modules/caddyhttp/invoke.go",
+        "modules/caddyhttp/app.go"
+      ],
+      "proposed_rust_root": "crates/caddy-http/src/pipeline/"
+    },
+    {
+      "id": "http-matchers",
+      "title": "HTTP matcher languages and identity",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/http-and-proxy.md#http-matchers",
+      "upstream_paths": [
+        "modules/caddyhttp/matchers.go",
+        "modules/caddyhttp/ip_matchers.go",
+        "modules/caddyhttp/celmatcher.go",
+        "modules/caddyhttp/urlpatternmatcher.go",
+        "modules/caddyhttp/ip_range.go"
+      ],
+      "proposed_rust_root": "crates/caddy-http/src/matchers/"
+    },
+    {
+      "id": "http-transforms",
+      "title": "Response, header, rewrite, body, and timeout handlers",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/http-and-proxy.md#http-transforms",
+      "upstream_paths": [
+        "modules/caddyhttp/staticresp.go",
+        "modules/caddyhttp/staticerror.go",
+        "modules/caddyhttp/headers",
+        "modules/caddyhttp/rewrite",
+        "modules/caddyhttp/requestbody",
+        "modules/caddyhttp/timeouts",
+        "modules/caddyhttp/intercept",
+        "modules/caddyhttp/push/handler.go"
+      ],
+      "proposed_rust_root": "crates/caddy-http/src/handlers/"
+    },
+    {
+      "id": "file-serving",
+      "title": "Filesystem registry, file matching, serving, and browsing",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#file-serving",
+      "upstream_paths": [
+        "filesystem.go",
+        "modules/caddyfs",
+        "modules/caddyhttp/fileserver",
+        "internal/filesystems"
+      ],
+      "proposed_rust_root": "crates/caddy-files/src/"
+    },
+    {
+      "id": "compression",
+      "title": "Dynamic and precompressed representations",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#compression",
+      "upstream_paths": [
+        "modules/caddyhttp/encode"
+      ],
+      "proposed_rust_root": "crates/caddy-encode/src/"
+    },
+    {
+      "id": "templates",
+      "title": "Go-template compatibility and virtual requests",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#templates",
+      "upstream_paths": [
+        "modules/caddyhttp/templates"
+      ],
+      "proposed_rust_root": "crates/caddy-templates/src/"
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication providers and password hashes",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#authentication",
+      "upstream_paths": [
+        "modules/caddyhttp/caddyauth"
+      ],
+      "proposed_rust_root": "crates/caddy-auth/src/"
+    },
+    {
+      "id": "proxy-core",
+      "title": "Reverse-proxy request, retry, and response orchestration",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#proxy-core",
+      "upstream_paths": [
+        "modules/caddyhttp/reverseproxy/reverseproxy.go",
+        "modules/caddyhttp/reverseproxy/copyresponse.go"
+      ],
+      "proposed_rust_root": "crates/caddy-proxy/src/core/"
+    },
+    {
+      "id": "proxy-transports",
+      "title": "Outbound HTTP, TLS, streams, and network proxies",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#proxy-transports",
+      "upstream_paths": [
+        "modules/caddyhttp/reverseproxy/httptransport.go",
+        "modules/caddyhttp/reverseproxy/streaming.go",
+        "modules/caddyhttp/reverseproxy/reverseproxy.go",
+        "modules/internal/network/networkproxy.go",
+        "modules/caddyhttp/incremental.go"
+      ],
+      "proposed_rust_root": "crates/caddy-proxy/src/transport/"
+    },
+    {
+      "id": "proxy-upstreams",
+      "title": "Selection, discovery, shared state, and health",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#proxy-upstreams",
+      "upstream_paths": [
+        "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+        "modules/caddyhttp/reverseproxy/upstreams.go",
+        "modules/caddyhttp/reverseproxy/hosts.go",
+        "modules/caddyhttp/reverseproxy/healthchecks.go",
+        "modules/caddyhttp/reverseproxy/admin.go"
+      ],
+      "proposed_rust_root": "crates/caddy-proxy/src/upstreams/"
+    },
+    {
+      "id": "fastcgi",
+      "title": "FastCGI record transport and PHP mapping",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/http-and-proxy.md#fastcgi",
+      "upstream_paths": [
+        "modules/caddyhttp/reverseproxy/fastcgi",
+        "caddyconfig/httpcaddyfile/builtins.go"
+      ],
+      "proposed_rust_root": "crates/caddy-fastcgi/src/"
+    },
+    {
+      "id": "tls-handshake",
+      "title": "TLS policies, certificates, client auth, STEK, and ECH",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/core-and-security.md#tls-handshake",
+      "upstream_paths": [
+        "modules/caddytls/connpolicy.go",
+        "modules/caddytls/capools.go",
+        "modules/caddytls/certselection.go",
+        "modules/caddytls/sessiontickets.go",
+        "modules/caddytls/ech.go",
+        "modules/caddytls/tls.go",
+        "modules/caddytls/fileloader.go",
+        "modules/caddytls/folderloader.go",
+        "modules/caddytls/pemloader.go",
+        "modules/caddytls/storageloader.go",
+        "modules/caddytls/matchers.go",
+        "modules/caddytls/leaffileloader.go",
+        "modules/caddytls/leaffolderloader.go",
+        "modules/caddytls/leafpemloader.go",
+        "modules/caddytls/leafstorageloader.go",
+        "modules/caddytls/distributedstek/distributedstek.go",
+        "modules/caddytls/standardstek/stek.go"
+      ],
+      "proposed_rust_root": "crates/caddy-tls/src/"
+    },
+    {
+      "id": "certificate-automation",
+      "title": "Certificate cache, issuers, renewals, and managers",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/core-and-security.md#certificate-automation",
+      "upstream_paths": [
+        "modules/caddytls/tls.go",
+        "modules/caddytls/automation.go",
+        "modules/caddytls/acmeissuer.go",
+        "modules/caddytls/ondemand.go",
+        "modules/caddytls/certmanagers.go",
+        "modules/caddytls/internalissuer.go",
+        "modules/caddytls/zerosslissuer.go"
+      ],
+      "proposed_rust_root": "crates/caddy-certificates/src/"
+    },
+    {
+      "id": "automatic-https",
+      "title": "HTTP/TLS planning, redirects, and challenge activation",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/core-and-security.md#automatic-https",
+      "upstream_paths": [
+        "modules/caddyhttp/autohttps.go",
+        "modules/caddytls/automation.go"
+      ],
+      "proposed_rust_root": "crates/caddy-http/src/auto_https/"
+    },
+    {
+      "id": "pki-acme-server",
+      "title": "Local PKI, trust maintenance, and embedded ACME server",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/core-and-security.md#pki-acme-server",
+      "upstream_paths": [
+        "modules/caddypki"
+      ],
+      "proposed_rust_root": "crates/caddy-pki/src/"
+    },
+    {
+      "id": "storage",
+      "title": "Durable key/value storage and coordination locks",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/core-and-security.md#storage",
+      "upstream_paths": [
+        "storage.go",
+        "modules/filestorage",
+        "cmd/storagefuncs.go"
+      ],
+      "proposed_rust_root": "crates/caddy-storage/src/"
+    },
+    {
+      "id": "admin-api",
+      "title": "Local administration, config mutations, and extension endpoints",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/core-and-security.md#admin-api",
+      "upstream_paths": [
+        "admin.go",
+        "caddyconfig/load.go"
+      ],
+      "proposed_rust_root": "crates/caddy-control/src/admin/"
+    },
+    {
+      "id": "remote-config",
+      "title": "Remote identity/admin and dynamic configuration loading",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/core-and-security.md#remote-config",
+      "upstream_paths": [
+        "admin.go",
+        "caddy.go",
+        "caddyconfig/httploader.go"
+      ],
+      "proposed_rust_root": "crates/caddy-control/src/remote/"
+    },
+    {
+      "id": "caddyfile",
+      "title": "Caddyfile language, imports, compiler, and adapter registry",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/config-and-operations.md#caddyfile",
+      "upstream_paths": [
+        "caddyconfig/caddyfile",
+        "caddyconfig/httpcaddyfile",
+        "caddyconfig/configadapters.go",
+        "caddytest/integration/caddyfile_adapt"
+      ],
+      "proposed_rust_root": "crates/caddyfile/src/"
+    },
+    {
+      "id": "cli-platform",
+      "title": "CLI, process control, environment, signals, and services",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/config-and-operations.md#cli-platform",
+      "upstream_paths": [
+        "cmd",
+        "sigtrap.go",
+        "sigtrap_posix.go",
+        "sigtrap_nonposix.go",
+        "service_windows.go",
+        "notify"
+      ],
+      "proposed_rust_root": "crates/rusty-caddy/src/commands/"
+    },
+    {
+      "id": "logging-metrics",
+      "title": "Log pipelines, filters, metrics, and exporters",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/config-and-operations.md#logging-metrics",
+      "upstream_paths": [
+        "logging.go",
+        "metrics.go",
+        "modules/logging",
+        "modules/metrics",
+        "modules/caddyhttp/logging.go",
+        "modules/caddyhttp/metrics.go"
+      ],
+      "proposed_rust_root": "crates/caddy-observability/src/"
+    },
+    {
+      "id": "events-tracing",
+      "title": "Synchronous events and distributed tracing",
+      "current_coverage": "not_started",
+      "profile": "docs/architecture/config-and-operations.md#events-tracing",
+      "upstream_paths": [
+        "modules/caddyevents",
+        "modules/caddyhttp/tracing",
+        "context.go"
+      ],
+      "proposed_rust_root": "crates/caddy-events/src/"
+    },
+    {
+      "id": "conformance-infra",
+      "title": "Oracle profiles, fixtures, fuzzing, and performance evidence",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/config-and-operations.md#conformance-infra",
+      "upstream_paths": [
+        "caddytest",
+        "caddyconfig/caddyfile/lexer_fuzz.go",
+        "caddyconfig/caddyfile/formatter_fuzz.go",
+        ".github"
+      ],
+      "proposed_rust_root": "tests/conformance/"
+    },
+    {
+      "id": "release-extensions",
+      "title": "Module composition, packaging, provenance, and extension policy",
+      "current_coverage": "partial",
+      "profile": "docs/architecture/config-and-operations.md#release-extensions",
+      "upstream_paths": [
+        "modules/standard/imports.go",
+        "modules/caddyhttp/standard/imports.go",
+        ".goreleaser.yml",
+        "cmd/packagesfuncs.go"
+      ],
+      "proposed_rust_root": "tools/registry/"
+    }
+  ]
+}

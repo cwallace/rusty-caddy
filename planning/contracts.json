@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "contracts": [
+    {
+      "id": "CONFIG",
+      "version": 1,
+      "state": "proposed",
+      "description": "Config tree, generation IDs, typed errors and source spans",
+      "proposal": "docs/contracts/proposals.md#config",
+      "files": [
+        "docs/contracts/config-v1.md",
+        "crates/caddy-api/src/config.rs"
+      ],
+      "sha256": null,
+      "provider_commit": null,
+      "owner_task": "IF-CONFIG"
+    },
+    {
+      "id": "MODULE",
+      "version": 1,
+      "state": "proposed",
+      "description": "Factories, namespaces, context, cleanup and shared resource leases",
+      "proposal": "docs/contracts/proposals.md#module",
+      "files": [
+        "docs/contracts/modules-v1.md",
+        "crates/caddy-api/src/modules.rs"
+      ],
+      "sha256": null,
+      "provider_commit": null,
+      "owner_task": "IF-MODULE"
+    },
+    {
+      "id": "HTTP",
+      "version": 1,
+      "state": "proposed",
+      "description": "Fallible middleware, request identity, upload/response/trailer/upgrade ownership",
+      "proposal": "docs/contracts/proposals.md#http",
+      "files": [
+        "docs/contracts/http-v1.md",
+        "crates/caddy-api/src/http.rs"
+      ],
+      "sha256": null,
+      "provider_commit": null,
+      "owner_task": "IF-HTTP"
+    },
+    {
+      "id": "STORAGE",
+      "version": 1,
+      "state": "proposed",
+      "description": "Key/value/lock semantics, clocks, cancellation and atomic persistence",
+      "proposal": "docs/contracts/proposals.md#storage",
+      "files": [
+        "docs/contracts/storage-v1.md",
+        "crates/caddy-api/src/storage.rs"
+      ],
+      "sha256": null,
+      "provider_commit": null,
+      "owner_task": "IF-STORAGE"
+    },
+    {
+      "id": "PROXY",
+      "version": 1,
+      "state": "proposed",
+      "description": "Attempts, upstream state, transport, body replay and stream transfer",
+      "proposal": "docs/contracts/proposals.md#proxy",
+      "files": [
+        "docs/contracts/proxy-v1.md",
+        "crates/caddy-api/src/proxy.rs"
+      ],
+      "sha256": null,
+      "provider_commit": null,
+      "owner_task": "IF-PROXY"
+    },
+    {
+      "id": "TLS",
+      "version": 1,
+      "state": "proposed",
+      "description": "Certificate resolvers, policies, issuers, challenge plans and TLS backend boundary",
+      "proposal": "docs/contracts/proposals.md#tls",
+      "files": [
+        "docs/contracts/tls-v1.md",
+        "crates/caddy-api/src/tls.rs"
+      ],
+      "sha256": null,
+      "provider_commit": null,
+      "owner_task": "IF-TLS"
+    },
+    {
+      "id": "ADAPTER",
+      "version": 1,
+      "state": "proposed",
+      "description": "Tokens, source spans, warnings, AST, pure adaptation and directive descriptors",
+      "proposal": "docs/contracts/proposals.md#adapter",
+      "files": [
+        "docs/contracts/adapter-v1.md",
+        "crates/caddy-api/src/adapter.rs"
+      ],
+      "sha256": null,
+      "provider_commit": null,
+      "owner_task": "IF-ADAPTER"
+    },
+    {
+      "id": "OBS",
+      "version": 1,
+      "state": "proposed",
+      "description": "Log/event/metric/span data and generation-scoped exporter lifecycle",
+      "proposal": "docs/contracts/proposals.md#obs",
+      "files": [
+        "docs/contracts/observability-v1.md",
+        "crates/caddy-api/src/observability.rs"
+      ],
+      "sha256": null,
+      "provider_commit": null,
+      "owner_task": "IF-OBS"
+    }
+  ]
+}

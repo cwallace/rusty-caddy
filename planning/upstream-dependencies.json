@@ -1,0 +1,1180 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "0d98caea58f794f88e709b1bef2880996a471bca",
+  "source_file": "go.mod",
+  "source_sha256": "e51125f65edd02aa751505453f812ae6e489f01afb68393f9960876b29ec3164",
+  "go_directive": "1.26.0",
+  "note": "go directive is not the oracle's compiler version; requirements are not a resolved binary SBOM or Rust dependency selection",
+  "requirement_count": 167,
+  "requirements": [
+    {
+      "module": "cel.dev/cel-go",
+      "version": "v0.32.0",
+      "indirect": false,
+      "source_line": 6,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/BurntSushi/toml",
+      "version": "v1.6.0",
+      "indirect": false,
+      "source_line": 7,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/DeRuina/timberjack",
+      "version": "v1.4.8",
+      "indirect": false,
+      "source_line": 8,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/KimMachineGun/automemlimit",
+      "version": "v1.0.0",
+      "indirect": false,
+      "source_line": 9,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/Masterminds/sprig/v3",
+      "version": "v3.3.0",
+      "indirect": false,
+      "source_line": 10,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/alecthomas/chroma/v2",
+      "version": "v2.27.0",
+      "indirect": false,
+      "source_line": 11,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/aryann/difflib",
+      "version": "v0.0.0-20210328193216-ff5ff6dc229b",
+      "indirect": false,
+      "source_line": 12,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/caddyserver/certmagic",
+      "version": "v0.25.6",
+      "indirect": false,
+      "source_line": 13,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/caddyserver/zerossl",
+      "version": "v0.1.6",
+      "indirect": false,
+      "source_line": 14,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/cloudflare/circl",
+      "version": "v1.6.5",
+      "indirect": false,
+      "source_line": 15,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/dunglas/go-urlpattern",
+      "version": "v1.0.0",
+      "indirect": false,
+      "source_line": 16,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/dunglas/httpsfv",
+      "version": "v1.1.1",
+      "indirect": false,
+      "source_line": 17,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/dustin/go-humanize",
+      "version": "v1.1.0",
+      "indirect": false,
+      "source_line": 18,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/go-chi/chi/v5",
+      "version": "v5.4.0",
+      "indirect": false,
+      "source_line": 19,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "indirect": false,
+      "source_line": 20,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/klauspost/compress",
+      "version": "v1.20.1",
+      "indirect": false,
+      "source_line": 21,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/klauspost/cpuid/v2",
+      "version": "v2.4.0",
+      "indirect": false,
+      "source_line": 22,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/mholt/acmez/v3",
+      "version": "v3.1.7",
+      "indirect": false,
+      "source_line": 23,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/prometheus/client_golang",
+      "version": "v1.24.1",
+      "indirect": false,
+      "source_line": 24,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/quic-go/quic-go",
+      "version": "v0.63.0",
+      "indirect": false,
+      "source_line": 25,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/smallstep/certificates",
+      "version": "v0.30.2",
+      "indirect": false,
+      "source_line": 26,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/smallstep/nosql",
+      "version": "v0.8.0",
+      "indirect": false,
+      "source_line": 27,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/smallstep/truststore",
+      "version": "v0.13.0",
+      "indirect": false,
+      "source_line": 28,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/spf13/cobra",
+      "version": "v1.10.2",
+      "indirect": false,
+      "source_line": 29,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/spf13/pflag",
+      "version": "v1.0.10",
+      "indirect": false,
+      "source_line": 30,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/stretchr/testify",
+      "version": "v1.12.1",
+      "indirect": false,
+      "source_line": 31,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/tailscale/tscert",
+      "version": "v0.0.0-20251216020129-aea342f6d747",
+      "indirect": false,
+      "source_line": 32,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/yuin/goldmark",
+      "version": "v1.8.6",
+      "indirect": false,
+      "source_line": 33,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/yuin/goldmark-highlighting/v2",
+      "version": "v2.0.0-20230729083705-37449abec8cc",
+      "indirect": false,
+      "source_line": 34,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/contrib/bridges/prometheus",
+      "version": "v0.71.0",
+      "indirect": false,
+      "source_line": 35,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/contrib/exporters/autoexport",
+      "version": "v0.71.0",
+      "indirect": false,
+      "source_line": 36,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+      "version": "v0.71.0",
+      "indirect": false,
+      "source_line": 37,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/contrib/propagators/autoprop",
+      "version": "v0.71.0",
+      "indirect": false,
+      "source_line": 38,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel",
+      "version": "v1.46.0",
+      "indirect": false,
+      "source_line": 39,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/sdk",
+      "version": "v1.46.0",
+      "indirect": false,
+      "source_line": 40,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/sdk/metric",
+      "version": "v1.46.0",
+      "indirect": false,
+      "source_line": 41,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.step.sm/crypto",
+      "version": "v0.91.0",
+      "indirect": false,
+      "source_line": 42,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.uber.org/automaxprocs",
+      "version": "v1.6.0",
+      "indirect": false,
+      "source_line": 43,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.uber.org/zap",
+      "version": "v1.28.0",
+      "indirect": false,
+      "source_line": 44,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.uber.org/zap/exp",
+      "version": "v0.3.0",
+      "indirect": false,
+      "source_line": 45,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/crypto",
+      "version": "v0.57.0",
+      "indirect": false,
+      "source_line": 46,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/crypto/x509roots/fallback",
+      "version": "v0.0.0-20261030153154-30a33513ff6d",
+      "indirect": false,
+      "source_line": 47,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/net",
+      "version": "v0.60.0",
+      "indirect": false,
+      "source_line": 48,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/sync",
+      "version": "v0.23.0",
+      "indirect": false,
+      "source_line": 49,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/term",
+      "version": "v0.46.0",
+      "indirect": false,
+      "source_line": 50,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/time",
+      "version": "v0.16.0",
+      "indirect": false,
+      "source_line": 51,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "gopkg.in/yaml.v3",
+      "version": "v3.0.1",
+      "indirect": false,
+      "source_line": 52,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "cel.dev/expr",
+      "version": "v0.25.3",
+      "indirect": true,
+      "source_line": 56,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "cloud.google.com/go/auth",
+      "version": "v0.23.3",
+      "indirect": true,
+      "source_line": 57,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "cloud.google.com/go/auth/oauth2adapt",
+      "version": "v0.2.8",
+      "indirect": true,
+      "source_line": 58,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "cloud.google.com/go/compute/metadata",
+      "version": "v0.9.1",
+      "indirect": true,
+      "source_line": 59,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "dario.cat/mergo",
+      "version": "v1.0.2",
+      "indirect": true,
+      "source_line": 60,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "filippo.io/bigmod",
+      "version": "v0.1.0",
+      "indirect": true,
+      "source_line": 61,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/antlr4-go/antlr/v4",
+      "version": "v4.13.1",
+      "indirect": true,
+      "source_line": 62,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/bits-and-blooms/bitset",
+      "version": "v1.25.0",
+      "indirect": true,
+      "source_line": 63,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/ccoveille/go-safecast/v2",
+      "version": "v2.0.1",
+      "indirect": true,
+      "source_line": 64,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/cenkalti/backoff/v5",
+      "version": "v5.0.3",
+      "indirect": true,
+      "source_line": 65,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/coreos/go-oidc/v3",
+      "version": "v3.21.0",
+      "indirect": true,
+      "source_line": 66,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/dlclark/regexp2/v2",
+      "version": "v2.8.0",
+      "indirect": true,
+      "source_line": 67,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/fxamacker/cbor/v2",
+      "version": "v2.9.4",
+      "indirect": true,
+      "source_line": 68,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/go-jose/go-jose/v3",
+      "version": "v3.0.5",
+      "indirect": true,
+      "source_line": 69,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/go-jose/go-jose/v4",
+      "version": "v4.1.6",
+      "indirect": true,
+      "source_line": 70,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/google/certificate-transparency-go",
+      "version": "v1.3.3",
+      "indirect": true,
+      "source_line": 71,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/google/go-tpm",
+      "version": "v0.9.8",
+      "indirect": true,
+      "source_line": 72,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/google/go-tspi",
+      "version": "v0.3.0",
+      "indirect": true,
+      "source_line": 73,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/google/s2a-go",
+      "version": "v0.1.10",
+      "indirect": true,
+      "source_line": 74,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/googleapis/enterprise-certificate-proxy",
+      "version": "v0.3.22",
+      "indirect": true,
+      "source_line": 75,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/googleapis/gax-go/v2",
+      "version": "v2.25.0",
+      "indirect": true,
+      "source_line": 76,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/grpc-ecosystem/grpc-gateway/v2",
+      "version": "v2.30.0",
+      "indirect": true,
+      "source_line": 77,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/jackc/pgx/v5",
+      "version": "v5.11.0",
+      "indirect": true,
+      "source_line": 78,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/jackc/puddle/v2",
+      "version": "v2.2.2",
+      "indirect": true,
+      "source_line": 79,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/kylelemons/godebug",
+      "version": "v1.1.0",
+      "indirect": true,
+      "source_line": 80,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/munnerz/goautoneg",
+      "version": "v0.0.0-20191010083416-a7dc8b61c822",
+      "indirect": true,
+      "source_line": 81,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/nlnwa/whatwg-url",
+      "version": "v0.6.2",
+      "indirect": true,
+      "source_line": 82,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/pbnjay/memory",
+      "version": "v0.0.0-20210728143218-7b4eea64cf58",
+      "indirect": true,
+      "source_line": 83,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/prometheus/otlptranslator",
+      "version": "v1.0.0",
+      "indirect": true,
+      "source_line": 84,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/quic-go/qpack",
+      "version": "v0.6.0",
+      "indirect": true,
+      "source_line": 85,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/smallstep/cli-utils",
+      "version": "v0.12.2",
+      "indirect": true,
+      "source_line": 86,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/smallstep/go-attestation",
+      "version": "v0.4.4-0.20260814222900-a849f4e2cd68",
+      "indirect": true,
+      "source_line": 87,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/smallstep/linkedca",
+      "version": "v0.26.0",
+      "indirect": true,
+      "source_line": 88,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/smallstep/pkcs7",
+      "version": "v0.2.3",
+      "indirect": true,
+      "source_line": 89,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/smallstep/scep",
+      "version": "v0.0.0-20260331191114-261f960a40d1",
+      "indirect": true,
+      "source_line": 90,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/tailscale/go-winio",
+      "version": "v0.0.0-20231025203758-c4f33415bf55",
+      "indirect": true,
+      "source_line": 91,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/x448/float16",
+      "version": "v0.8.4",
+      "indirect": true,
+      "source_line": 92,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/zeebo/blake3",
+      "version": "v0.2.4",
+      "indirect": true,
+      "source_line": 93,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/auto/sdk",
+      "version": "v1.2.1",
+      "indirect": true,
+      "source_line": 94,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/contrib/propagators/aws",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 95,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/contrib/propagators/b3",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 96,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/contrib/propagators/jaeger",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 97,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/contrib/propagators/ot",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 98,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc",
+      "version": "v0.22.0",
+      "indirect": true,
+      "source_line": 99,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp",
+      "version": "v0.22.0",
+      "indirect": true,
+      "source_line": 100,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 101,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 102,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 103,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 104,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/prometheus",
+      "version": "v0.68.0",
+      "indirect": true,
+      "source_line": 105,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/stdout/stdoutlog",
+      "version": "v0.22.0",
+      "indirect": true,
+      "source_line": 106,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/stdout/stdoutmetric",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 107,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/stdout/stdouttrace",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 108,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/log",
+      "version": "v0.22.0",
+      "indirect": true,
+      "source_line": 109,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/sdk/log",
+      "version": "v0.22.0",
+      "indirect": true,
+      "source_line": 110,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.yaml.in/yaml/v3",
+      "version": "v3.0.5",
+      "indirect": true,
+      "source_line": 111,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20260908205506-85c1c2202aba",
+      "indirect": true,
+      "source_line": 112,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/oauth2",
+      "version": "v0.37.0",
+      "indirect": true,
+      "source_line": 113,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "google.golang.org/api",
+      "version": "v0.298.0",
+      "indirect": true,
+      "source_line": 114,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "google.golang.org/genproto/googleapis/api",
+      "version": "v0.0.0-20260921155816-b14227669459",
+      "indirect": true,
+      "source_line": 115,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "google.golang.org/genproto/googleapis/rpc",
+      "version": "v0.0.0-20260921155816-b14227669459",
+      "indirect": true,
+      "source_line": 116,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "google.golang.org/grpc/cmd/protoc-gen-go-grpc",
+      "version": "v1.6.2",
+      "indirect": true,
+      "source_line": 117,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "filippo.io/edwards25519",
+      "version": "v1.2.0",
+      "indirect": true,
+      "source_line": 121,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/AndreasBriese/bbloom",
+      "version": "v0.0.0-20190825152654-46b345b51c96",
+      "indirect": true,
+      "source_line": 122,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/Masterminds/goutils",
+      "version": "v1.1.1",
+      "indirect": true,
+      "source_line": 123,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/Masterminds/semver/v3",
+      "version": "v3.5.0",
+      "indirect": true,
+      "source_line": 124,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/beorn7/perks",
+      "version": "v1.0.1",
+      "indirect": true,
+      "source_line": 125,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/cespare/xxhash",
+      "version": "v1.1.0",
+      "indirect": true,
+      "source_line": 126,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/cespare/xxhash/v2",
+      "version": "v2.3.0",
+      "indirect": false,
+      "source_line": 127,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/chzyer/readline",
+      "version": "v1.5.1",
+      "indirect": true,
+      "source_line": 128,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/cpuguy83/go-md2man/v2",
+      "version": "v2.0.7",
+      "indirect": true,
+      "source_line": 129,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/dgraph-io/badger",
+      "version": "v1.6.2",
+      "indirect": true,
+      "source_line": 130,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/dgraph-io/badger/v2",
+      "version": "v2.2007.4",
+      "indirect": true,
+      "source_line": 131,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/dgraph-io/ristretto",
+      "version": "v0.2.0",
+      "indirect": true,
+      "source_line": 132,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/dgryski/go-farm",
+      "version": "v0.0.0-20240924180020-3414d57e47da",
+      "indirect": true,
+      "source_line": 133,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/felixge/httpsnoop",
+      "version": "v1.1.0",
+      "indirect": true,
+      "source_line": 134,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/go-logr/logr",
+      "version": "v1.4.4",
+      "indirect": true,
+      "source_line": 135,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/go-logr/stdr",
+      "version": "v1.2.2",
+      "indirect": true,
+      "source_line": 136,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/go-sql-driver/mysql",
+      "version": "v1.10.1",
+      "indirect": true,
+      "source_line": 137,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/golang/protobuf",
+      "version": "v1.5.4",
+      "indirect": true,
+      "source_line": 138,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/golang/snappy",
+      "version": "v1.0.0",
+      "indirect": true,
+      "source_line": 139,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/huandu/xstrings",
+      "version": "v1.6.1",
+      "indirect": true,
+      "source_line": 140,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/inconshreveable/mousetrap",
+      "version": "v1.1.0",
+      "indirect": true,
+      "source_line": 141,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/jackc/pgpassfile",
+      "version": "v1.0.0",
+      "indirect": true,
+      "source_line": 142,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/jackc/pgservicefile",
+      "version": "v0.0.0-20240606120523-5a60cdf6a761",
+      "indirect": true,
+      "source_line": 143,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/libdns/libdns",
+      "version": "v1.1.1",
+      "indirect": false,
+      "source_line": 144,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/manifoldco/promptui",
+      "version": "v0.9.0",
+      "indirect": true,
+      "source_line": 145,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/mattn/go-colorable",
+      "version": "v0.1.15",
+      "indirect": true,
+      "source_line": 146,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/mattn/go-isatty",
+      "version": "v0.0.24",
+      "indirect": true,
+      "source_line": 147,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/mgutz/ansi",
+      "version": "v0.0.0-20200706080929-d51e80ef957d",
+      "indirect": true,
+      "source_line": 148,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/miekg/dns",
+      "version": "v1.1.73",
+      "indirect": true,
+      "source_line": 149,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/mitchellh/copystructure",
+      "version": "v1.2.0",
+      "indirect": true,
+      "source_line": 150,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/mitchellh/go-ps",
+      "version": "v1.0.0",
+      "indirect": true,
+      "source_line": 151,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/mitchellh/reflectwalk",
+      "version": "v1.0.2",
+      "indirect": true,
+      "source_line": 152,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/pires/go-proxyproto",
+      "version": "v0.15.0",
+      "indirect": false,
+      "source_line": 153,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/pkg/errors",
+      "version": "v0.9.1",
+      "indirect": true,
+      "source_line": 154,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/prometheus/client_model",
+      "version": "v0.6.3",
+      "indirect": false,
+      "source_line": 155,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/prometheus/common",
+      "version": "v0.71.0",
+      "indirect": true,
+      "source_line": 156,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/prometheus/procfs",
+      "version": "v0.22.0",
+      "indirect": true,
+      "source_line": 157,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/rs/xid",
+      "version": "v1.6.0",
+      "indirect": true,
+      "source_line": 158,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/russross/blackfriday/v2",
+      "version": "v2.1.0",
+      "indirect": true,
+      "source_line": 159,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/shopspring/decimal",
+      "version": "v1.4.0",
+      "indirect": true,
+      "source_line": 160,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/shurcooL/sanitized_anchor_name",
+      "version": "v1.0.0",
+      "indirect": true,
+      "source_line": 161,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/sirupsen/logrus",
+      "version": "v1.10.2",
+      "indirect": true,
+      "source_line": 162,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/slackhq/nebula",
+      "version": "v1.11.2",
+      "indirect": true,
+      "source_line": 163,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/spf13/cast",
+      "version": "v1.10.0",
+      "indirect": true,
+      "source_line": 164,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "github.com/urfave/cli",
+      "version": "v1.22.17",
+      "indirect": true,
+      "source_line": 165,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.etcd.io/bbolt",
+      "version": "v1.5.0",
+      "indirect": false,
+      "source_line": 166,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 167,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/metric",
+      "version": "v1.46.0",
+      "indirect": true,
+      "source_line": 168,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/otel/trace",
+      "version": "v1.46.0",
+      "indirect": false,
+      "source_line": 169,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.opentelemetry.io/proto/otlp",
+      "version": "v1.11.0",
+      "indirect": true,
+      "source_line": 170,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "go.uber.org/multierr",
+      "version": "v1.11.0",
+      "indirect": true,
+      "source_line": 171,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/mod",
+      "version": "v0.41.0",
+      "indirect": true,
+      "source_line": 172,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.48.0",
+      "indirect": false,
+      "source_line": 173,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/text",
+      "version": "v0.42.0",
+      "indirect": true,
+      "source_line": 174,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "golang.org/x/tools",
+      "version": "v0.50.0",
+      "indirect": false,
+      "source_line": 175,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "google.golang.org/grpc",
+      "version": "v1.83.2",
+      "indirect": true,
+      "source_line": 176,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "google.golang.org/protobuf",
+      "version": "v1.36.12",
+      "indirect": true,
+      "source_line": 177,
+      "triage_status": "not_started"
+    },
+    {
+      "module": "howett.net/plist",
+      "version": "v1.0.1",
+      "indirect": true,
+      "source_line": 178,
+      "triage_status": "not_started"
+    }
+  ]
+}

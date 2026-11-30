@@ -1,0 +1,2361 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "0d98caea58f794f88e709b1bef2880996a471bca",
+  "upstream_tag": "v2.11.9",
+  "profile": "official_stock_release_binary",
+  "oracle_version": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+  "oracle_sha256": "151fe2febcc0e7baf8a88d2e206953b813975aca3b0e35dd5573d826972caecd",
+  "oracle_platform": {
+    "os": "Darwin",
+    "architecture": "arm64"
+  },
+  "module_count": 136,
+  "modules": [
+    {
+      "id": "admin.api.load",
+      "component": "admin-api",
+      "registry_kind": "runtime_module",
+      "source_file": "caddyconfig/load.go",
+      "source_line": 51,
+      "source_sha256": "423b981af6afed13405a7053a4274392f554e3a75adb51d5f10831e29a3c84ec",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/caddyconfig/load.go#L51",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-admin-api-local",
+        "IMPL-admin-api-operations",
+        "IMPL-admin-api-extensions"
+      ],
+      "integration_gate": "INT-admin-api",
+      "verified_profiles": []
+    },
+    {
+      "id": "admin.api.metrics",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/metrics/adminmetrics.go",
+      "source_line": 44,
+      "source_sha256": "e361a1071a3b490e9f4aa4bd0837421b71bf37c56a0a144e763e43d6d1898c4b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/metrics/adminmetrics.go#L44",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-metrics"
+      ],
+      "integration_gate": "GATE-CONTROL",
+      "verified_profiles": []
+    },
+    {
+      "id": "admin.api.pki",
+      "component": "pki-acme-server",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddypki/adminapi.go",
+      "source_line": 43,
+      "source_sha256": "d11641289705458af0eec9839c4523b55658df4e2f08117c103fa74333195028",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddypki/adminapi.go#L43",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-pki-acme-server-identity"
+      ],
+      "integration_gate": "GATE-CONTROL",
+      "verified_profiles": []
+    },
+    {
+      "id": "admin.api.reverse_proxy",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/admin.go",
+      "source_line": 45,
+      "source_sha256": "6640660a4ab37e458f5af570c220c08e71e34b2340fe193d48bb101c25369d30",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/admin.go#L45",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-state"
+      ],
+      "integration_gate": "GATE-CONTROL",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.adapters.caddyfile",
+      "component": "caddyfile",
+      "registry_kind": "adapter",
+      "source_file": "caddyconfig/httpcaddyfile/httptype.go",
+      "source_line": 41,
+      "source_sha256": "3935304dff111faf341166d1b3348b7e1c6ab6068da963a2c6f6f75969316c46",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/caddyconfig/httpcaddyfile/httptype.go#L41",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-caddyfile-lexer",
+        "IMPL-caddyfile-parser",
+        "IMPL-caddyfile-imports",
+        "IMPL-caddyfile-formatter",
+        "IMPL-caddyfile-sites",
+        "IMPL-caddyfile-ordering",
+        "IMPL-caddyfile-directives"
+      ],
+      "integration_gate": "INT-caddyfile",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.config_loaders.http",
+      "component": "remote-config",
+      "registry_kind": "runtime_module",
+      "source_file": "caddyconfig/httploader.go",
+      "source_line": 78,
+      "source_sha256": "d60e5cb57112c318b3cbf895478203f732eada05aee1b39837c498465051a9f4",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/caddyconfig/httploader.go#L78",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-remote-config-identity",
+        "IMPL-remote-config-loader"
+      ],
+      "integration_gate": "INT-remote-config",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.filesystems",
+      "component": "file-serving",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyfs/filesystem.go",
+      "source_line": 52,
+      "source_sha256": "59aef15c5f91cd6eae394f99714265d5382ff097a2fabebe5a6ff4dfe1b23e57",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyfs/filesystem.go#L52",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-file-serving-filesystem",
+        "IMPL-file-serving-serve",
+        "IMPL-file-serving-browse"
+      ],
+      "integration_gate": "INT-file-serving",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.listeners.http_redirect",
+      "component": "listeners",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/httpredirectlistener.go",
+      "source_line": 54,
+      "source_sha256": "c19113ead28f4a4c0e5d2bff31e01603486afe8899e84a153d2976d7855fd2a5",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/httpredirectlistener.go#L54",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-listeners-wrappers"
+      ],
+      "integration_gate": "INT-listeners",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.listeners.proxy_protocol",
+      "component": "listeners",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/proxyprotocol/module.go",
+      "source_line": 28,
+      "source_sha256": "09c375d2dc328e0800b2b02bb4575723b9842f7c402a3bc80072a6549da93443",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/proxyprotocol/module.go#L28",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-listeners-wrappers"
+      ],
+      "integration_gate": "INT-listeners",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.listeners.tls",
+      "component": "listeners",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/caddyhttp.go",
+      "source_line": 319,
+      "source_sha256": "ffbe1cfb7a543381973f82319f0929028f871ddbb826097d80152fd1cd5c0407",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/caddyhttp.go#L319",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-listeners-wrappers"
+      ],
+      "integration_gate": "INT-listeners",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.cores.mock",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/cores.go",
+      "source_line": 22,
+      "source_sha256": "e1ecbb6cf50cd11e19512972015d4739a6d258d313e29ecfd7915dc7ff53fecd",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/cores.go#L22",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.append",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/appendencoder.go",
+      "source_line": 67,
+      "source_sha256": "2c5404cb57eae9f02edd9cc3e47a49f0622c283f69e591912a0be03d969e1820",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/appendencoder.go#L67",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.console",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/encoders.go",
+      "source_line": 42,
+      "source_sha256": "9c814cf78983344d963d3127ca408355880b2fe8ef4b3ef7c6d2e0a4be243747",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/encoders.go#L42",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filterencoder.go",
+      "source_line": 74,
+      "source_sha256": "1461715f39a61d65461289acf332957c67f2a58e40ccb43854c08124ed7881f2",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filterencoder.go#L74",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.cookie",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 492,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L492",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.delete",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 62,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L62",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.hash",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 93,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L93",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.ip_mask",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 167,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L167",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.multi_regexp",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 858,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L858",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.query",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 353,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L353",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.regexp",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 773,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L773",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.rename",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 1042,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L1042",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.replace",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 127,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L127",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.filter.set_cookie",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filters.go",
+      "source_line": 615,
+      "source_sha256": "5d6c2cbc2fea725997d6fbeea9a7daff947b26f453670e7d5594caf2f138f27a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filters.go#L615",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-filters"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.journald",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/journaldencoder.go",
+      "source_line": 59,
+      "source_sha256": "3492ef9a5e4f022de3232ff396750c070fab394cf13da6fb499ad80067288c6f",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/journaldencoder.go#L59",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.encoders.json",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/encoders.go",
+      "source_line": 88,
+      "source_sha256": "9c814cf78983344d963d3127ca408355880b2fe8ef4b3ef7c6d2e0a4be243747",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/encoders.go#L88",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.writers.discard",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "logging.go",
+      "source_line": 668,
+      "source_sha256": "2816d1dd415815f1af4db1e4d21d24d761267c07c9157027c90a07bcdfc337b8",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/logging.go#L668",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.writers.file",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/filewriter.go",
+      "source_line": 155,
+      "source_sha256": "99f5039a7d9b9a8b62c9950ee8441dd2c68df4bba6344de1a9e88a923a15f534",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/filewriter.go#L155",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.writers.net",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/logging/netwriter.go",
+      "source_line": 54,
+      "source_sha256": "a5c78b212ba32c630febac2c3531d9bdf24d48b551760e0ad29f397bc63b2e88",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/logging/netwriter.go#L54",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.writers.stderr",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "logging.go",
+      "source_line": 660,
+      "source_sha256": "2816d1dd415815f1af4db1e4d21d24d761267c07c9157027c90a07bcdfc337b8",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/logging.go#L660",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.logging.writers.stdout",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "logging.go",
+      "source_line": 652,
+      "source_sha256": "2816d1dd415815f1af4db1e4d21d24d761267c07c9157027c90a07bcdfc337b8",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/logging.go#L652",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-sinks"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.network_proxy.none",
+      "component": "proxy-transports",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/internal/network/networkproxy.go",
+      "source_line": 117,
+      "source_sha256": "892e0f07b24f606704160db41d488f13ed1f21ed012a1128b91a74df515c1d7c",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/internal/network/networkproxy.go#L117",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-transports-network"
+      ],
+      "integration_gate": "INT-proxy-transports",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.network_proxy.url",
+      "component": "proxy-transports",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/internal/network/networkproxy.go",
+      "source_line": 31,
+      "source_sha256": "892e0f07b24f606704160db41d488f13ed1f21ed012a1128b91a74df515c1d7c",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/internal/network/networkproxy.go#L31",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-transports-network"
+      ],
+      "integration_gate": "INT-proxy-transports",
+      "verified_profiles": []
+    },
+    {
+      "id": "caddy.storage.file_system",
+      "component": "storage",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/filestorage/filestorage.go",
+      "source_line": 37,
+      "source_sha256": "0e6665ffef67c68f0ee4ae378ab396d081201201d3e351911937b6bda05aeeda",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/filestorage/filestorage.go#L37",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-storage-files",
+        "IMPL-storage-locks"
+      ],
+      "integration_gate": "INT-storage",
+      "verified_profiles": []
+    },
+    {
+      "id": "events",
+      "component": "events-tracing",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyevents/app.go",
+      "source_line": 115,
+      "source_sha256": "d132e4f75f32124c9f0757415ccc800f3a178365ce53ef3ce3a5020cda424378",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyevents/app.go#L115",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-events-tracing-events",
+        "IMPL-events-tracing-tracing"
+      ],
+      "integration_gate": "INT-events-tracing",
+      "verified_profiles": []
+    },
+    {
+      "id": "http",
+      "component": "http-engine",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/app.go",
+      "source_line": 183,
+      "source_sha256": "f1a5bf9af965a42198561349de7a7bb3ab4a334f65bc745f9619c262a5b3fdd8",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/app.go#L183",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "partial",
+      "implementation_tasks": [
+        "IMPL-http-engine-pipeline",
+        "IMPL-http-engine-bodies",
+        "IMPL-http-engine-responses"
+      ],
+      "integration_gate": "INT-http-engine",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.authentication.hashes.argon2id",
+      "component": "authentication",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/caddyauth/argon2id.go",
+      "source_line": 55,
+      "source_sha256": "a298c2fdda50e12c37950c0e82395fa827ddbfcecfaceee98134176ba7bd2f81",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/caddyauth/argon2id.go#L55",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-authentication-hashes"
+      ],
+      "integration_gate": "INT-authentication",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.authentication.hashes.bcrypt",
+      "component": "authentication",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/caddyauth/bcrypt.go",
+      "source_line": 45,
+      "source_sha256": "22fe8da8257655368b1a1bd2ee8178af718fb7f72303eefc91fcce74752ce1a8",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/caddyauth/bcrypt.go#L45",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-authentication-hashes"
+      ],
+      "integration_gate": "INT-authentication",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.authentication.providers.http_basic",
+      "component": "authentication",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/caddyauth/basicauth.go",
+      "source_line": 74,
+      "source_sha256": "fa25d624f225ad10b14f619dc0cbff88409a99a2be34dbc5e4b94e89d4d077e1",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/caddyauth/basicauth.go#L74",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-authentication-basic"
+      ],
+      "integration_gate": "INT-authentication",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.encoders.gzip",
+      "component": "compression",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/encode/gzip/gzip.go",
+      "source_line": 40,
+      "source_sha256": "56b9dea9291be9bbb1e41cd3fc858dc709c1cd8d940efd3a1639346196907de9",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/encode/gzip/gzip.go#L40",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-compression-dynamic"
+      ],
+      "integration_gate": "INT-compression",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.encoders.zstd",
+      "component": "compression",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/encode/zstd/zstd.go",
+      "source_line": 47,
+      "source_sha256": "51ed32869dfed0556cd654fa21017e2bb0a1aa7741ab5685c3df32317e1eeb2d",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/encode/zstd/zstd.go#L47",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-compression-dynamic"
+      ],
+      "integration_gate": "INT-compression",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.acme_server",
+      "component": "pki-acme-server",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddypki/acmeserver/acmeserver.go",
+      "source_line": 120,
+      "source_sha256": "cacbc1f405ba058207d9e7da527c8d0ce2e6ded84e263a612add1a31372979b0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddypki/acmeserver/acmeserver.go#L120",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-pki-acme-server-acme-server"
+      ],
+      "integration_gate": "INT-pki-acme-server",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.authentication",
+      "component": "authentication",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/caddyauth/caddyauth.go",
+      "source_line": 69,
+      "source_sha256": "0199004da3b264da3314e4ccb2ae5acd0e18355f60b38b6995f8a8ef1cee0245",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/caddyauth/caddyauth.go#L69",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-authentication-basic"
+      ],
+      "integration_gate": "INT-authentication",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.copy_response",
+      "component": "proxy-core",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/copyresponse.go",
+      "source_line": 46,
+      "source_sha256": "ea3c69aeeb18244592a366e8c709e9ab11323bb46772f2a7710e049d481f6cc4",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/copyresponse.go#L46",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-core-response"
+      ],
+      "integration_gate": "INT-proxy-core",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.copy_response_headers",
+      "component": "proxy-core",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/copyresponse.go",
+      "source_line": 107,
+      "source_sha256": "ea3c69aeeb18244592a366e8c709e9ab11323bb46772f2a7710e049d481f6cc4",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/copyresponse.go#L107",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-core-response"
+      ],
+      "integration_gate": "INT-proxy-core",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.encode",
+      "component": "compression",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/encode/encode.go",
+      "source_line": 68,
+      "source_sha256": "4d98ba4ce84fe8f9281eb2f247bb7391b4abe06b1ae050b8228597761ee22ea4",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/encode/encode.go#L68",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-compression-negotiate",
+        "IMPL-compression-dynamic",
+        "IMPL-compression-precompressed"
+      ],
+      "integration_gate": "INT-compression",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.error",
+      "component": "http-transforms",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/staticerror.go",
+      "source_line": 49,
+      "source_sha256": "05fed0c81c97076505e99d0cbea3c37a52be727e60e6002f9389ca766a5b5045",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/staticerror.go#L49",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-transforms-static-error"
+      ],
+      "integration_gate": "INT-http-transforms",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.file_server",
+      "component": "file-serving",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/fileserver/staticfiles.go",
+      "source_line": 189,
+      "source_sha256": "932bc92cb455fab4611603a118e4eb68f6ec3f75c570a016960e9868f34b0beb",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/fileserver/staticfiles.go#L189",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-file-serving-filesystem",
+        "IMPL-file-serving-serve",
+        "IMPL-file-serving-browse"
+      ],
+      "integration_gate": "INT-file-serving",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.headers",
+      "component": "http-transforms",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/headers/headers.go",
+      "source_line": 52,
+      "source_sha256": "f7d7792d3986140e2d26eca9c302bf1dd372c27733eb719ffc3df8b6ad39200c",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/headers/headers.go#L52",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-transforms-headers"
+      ],
+      "integration_gate": "INT-http-transforms",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.intercept",
+      "component": "http-transforms",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/intercept/intercept.go",
+      "source_line": 72,
+      "source_sha256": "f16f55583c7eacd2dad401bb18fb2dea6df431cc9edc4090142522b27f1462aa",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/intercept/intercept.go#L72",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-transforms-intercept"
+      ],
+      "integration_gate": "INT-http-transforms",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.invoke",
+      "component": "http-engine",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/invoke.go",
+      "source_line": 40,
+      "source_sha256": "64bf55a9ca45e074a45367277eb65335c80c5c565d508f9e823800c4cce7d01a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/invoke.go#L40",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-engine-pipeline"
+      ],
+      "integration_gate": "INT-http-engine",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.log_append",
+      "component": "request-context",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/logging/logappend.go",
+      "source_line": 58,
+      "source_sha256": "def2e6572bcc17cd6eb763c2e1c51491471a857dee24e9e8ae21c2ba443d5ea2",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/logging/logappend.go#L58",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-request-context-original-vars"
+      ],
+      "integration_gate": "INT-request-context",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.map",
+      "component": "request-context",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/map/map.go",
+      "source_line": 59,
+      "source_sha256": "040644a783e7be6398d517cad3d0f3cb7479751f3abcb23e4e2eb7c932c3c461",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/map/map.go#L59",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-request-context-original-vars"
+      ],
+      "integration_gate": "INT-request-context",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.metrics",
+      "component": "logging-metrics",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/metrics/metrics.go",
+      "source_line": 50,
+      "source_sha256": "9cbf8068a797fd8a56c167a655c8263725227f52cb5842c36b92982484c4a1ee",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/metrics/metrics.go#L50",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-logging-metrics-metrics"
+      ],
+      "integration_gate": "INT-logging-metrics",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.push",
+      "component": "http-transforms",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/push/handler.go",
+      "source_line": 59,
+      "source_sha256": "005119f72093df0962f83b63111f42a45c66163893c7b3128515f062ecf5ed91",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/push/handler.go#L59",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-transforms-push"
+      ],
+      "integration_gate": "INT-http-transforms",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.request_body",
+      "component": "http-transforms",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/requestbody/requestbody.go",
+      "source_line": 47,
+      "source_sha256": "32af869d125dafd06f7a1f8ef862d94e41c08912ef12e8fb0b852e44d76d82b4",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/requestbody/requestbody.go#L47",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-transforms-body-timeouts"
+      ],
+      "integration_gate": "INT-http-transforms",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.reverse_proxy",
+      "component": "proxy-core",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/reverseproxy.go",
+      "source_line": 277,
+      "source_sha256": "aa3b70813e9bd764ff65d744b1ac2ffdf07e74fc2f35362a77fb4472b6c53e06",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/reverseproxy.go#L277",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-core-request",
+        "IMPL-proxy-core-retry",
+        "IMPL-proxy-core-response"
+      ],
+      "integration_gate": "INT-proxy-core",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.rewrite",
+      "component": "http-transforms",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/rewrite/rewrite.go",
+      "source_line": 101,
+      "source_sha256": "8fa039fd3afe49ebae4ddc180bf9560b2d0918018944b2a41bb6efa0f44dc167",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/rewrite/rewrite.go#L101",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-transforms-rewrite"
+      ],
+      "integration_gate": "INT-http-transforms",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.static_response",
+      "component": "http-transforms",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/staticresp.go",
+      "source_line": 127,
+      "source_sha256": "eb3fe5c4eca2017103dfb1b5177e497c2b4fd6d3444f490d9d3f3b40e7e844ec",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/staticresp.go#L127",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "partial",
+      "implementation_tasks": [
+        "IMPL-http-transforms-static-error"
+      ],
+      "integration_gate": "INT-http-transforms",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.subroute",
+      "component": "http-engine",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/subroute.go",
+      "source_line": 50,
+      "source_sha256": "1a7bb9beca62d237342b48c40fd0253c97b354e8e4592605cca643c58b84f284",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/subroute.go#L50",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-engine-pipeline"
+      ],
+      "integration_gate": "INT-http-engine",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.templates",
+      "component": "templates",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/templates/templates.go",
+      "source_line": 405,
+      "source_sha256": "32419f9e30cc231854383e21ac3709e0b210221e58fed3b1a6b19a76f6664d6b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/templates/templates.go#L405",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-templates-language",
+        "IMPL-templates-includes",
+        "IMPL-templates-middleware"
+      ],
+      "integration_gate": "INT-templates",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.timeouts",
+      "component": "http-transforms",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/timeouts/timeouts.go",
+      "source_line": 79,
+      "source_sha256": "d2705d4452046293581f7b31d3fd8ecfb448c11f8d666722fb477e4935feabee",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/timeouts/timeouts.go#L79",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-transforms-body-timeouts"
+      ],
+      "integration_gate": "INT-http-transforms",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.tracing",
+      "component": "events-tracing",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/tracing/module.go",
+      "source_line": 42,
+      "source_sha256": "7fb280b3c9911d9e18e2a8bbfa343ac48e9412dfb61875dc4dbf2ea8db65abfb",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/tracing/module.go#L42",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-events-tracing-tracing"
+      ],
+      "integration_gate": "INT-events-tracing",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.handlers.vars",
+      "component": "request-context",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/vars.go",
+      "source_line": 53,
+      "source_sha256": "0bdb67d842a868075458d55a900dafaa51a7f6f5228613462904ebecc6e0b7cf",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/vars.go#L53",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-request-context-original-vars"
+      ],
+      "integration_gate": "INT-request-context",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.ip_sources.static",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/ip_range.go",
+      "source_line": 68,
+      "source_sha256": "227034700697fd389d9451b87fb221c1824da091b38940e44b380f17d6ba9992",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/ip_range.go#L68",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-ip-protocol"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.client_ip",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/ip_matchers.go",
+      "source_line": 185,
+      "source_sha256": "74266bba69af6f72fb608a074face709619e8d42ced7e260c42c9ffc1dd3b10b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/ip_matchers.go#L185",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-ip-protocol"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.expression",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/celmatcher.go",
+      "source_line": 84,
+      "source_sha256": "7a204e85588b945522f637e89b064618ed5760b09d5db3cf1f2eb1e71561fe7d",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/celmatcher.go#L84",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-cel"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.file",
+      "component": "file-serving",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/fileserver/matcher.go",
+      "source_line": 120,
+      "source_sha256": "b7862736b2beef347d803f71ab0b63b7a8c4ec732a33fd711d08ab4a108de785",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/fileserver/matcher.go#L120",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-file-serving-filesystem"
+      ],
+      "integration_gate": "INT-file-serving",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.header",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 1130,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L1130",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-header-query"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.header_regexp",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 1275,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L1275",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-regex"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.host",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 239,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L239",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "partial",
+      "implementation_tasks": [
+        "IMPL-http-matchers-path-host"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.method",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 962,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L962",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "partial",
+      "implementation_tasks": [
+        "IMPL-http-matchers-path-host"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.not",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 1630,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L1630",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-ip-protocol"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.path",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 405,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L405",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "partial",
+      "implementation_tasks": [
+        "IMPL-http-matchers-path-host"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.path_regexp",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 872,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L872",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-regex"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.protocol",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 1444,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L1444",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-ip-protocol"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.query",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 1024,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L1024",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-header-query"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.remote_ip",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/ip_matchers.go",
+      "source_line": 69,
+      "source_sha256": "74266bba69af6f72fb608a074face709619e8d42ced7e260c42c9ffc1dd3b10b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/ip_matchers.go#L69",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-ip-protocol"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.tls",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/matchers.go",
+      "source_line": 1521,
+      "source_sha256": "eedbb01f23b2a95b20e707e2b9982d8f0ad962a1ca088b9fbd2268ba83fbfb28",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/matchers.go#L1521",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-ip-protocol"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.url_pattern",
+      "component": "http-matchers",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/urlpatternmatcher.go",
+      "source_line": 49,
+      "source_sha256": "8afff6bbbebd729d147518496df995420db890cc22d47c9606aedb6f815621d0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/urlpatternmatcher.go#L49",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-http-matchers-urlpattern"
+      ],
+      "integration_gate": "INT-http-matchers",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.vars",
+      "component": "request-context",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/vars.go",
+      "source_line": 141,
+      "source_sha256": "0bdb67d842a868075458d55a900dafaa51a7f6f5228613462904ebecc6e0b7cf",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/vars.go#L141",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-request-context-original-vars"
+      ],
+      "integration_gate": "INT-request-context",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.matchers.vars_regexp",
+      "component": "request-context",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/vars.go",
+      "source_line": 268,
+      "source_sha256": "0bdb67d842a868075458d55a900dafaa51a7f6f5228613462904ebecc6e0b7cf",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/vars.go#L268",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-request-context-original-vars"
+      ],
+      "integration_gate": "INT-request-context",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.precompressed.br",
+      "component": "compression",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/encode/brotli/brotli_precompressed.go",
+      "source_line": 18,
+      "source_sha256": "8352fb4d878dd92a237fa9e447a693e2f2d6f7e9e0e1cbd2cde1d43d6cc608d9",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/encode/brotli/brotli_precompressed.go#L18",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-compression-precompressed"
+      ],
+      "integration_gate": "INT-compression",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.precompressed.gzip",
+      "component": "compression",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/encode/gzip/gzip_precompressed.go",
+      "source_line": 20,
+      "source_sha256": "ffefe55f2a6499c822e882c01d7f6e30c54fd60a68a05ff875af27c6b93cd4ba",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/encode/gzip/gzip_precompressed.go#L20",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-compression-precompressed"
+      ],
+      "integration_gate": "INT-compression",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.precompressed.zstd",
+      "component": "compression",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/encode/zstd/zstd_precompressed.go",
+      "source_line": 20,
+      "source_sha256": "392bdda226aecbf54fa18d554f022c5671a3fb535cceac55f149f5e7041f0c72",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/encode/zstd/zstd_precompressed.go#L20",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-compression-precompressed"
+      ],
+      "integration_gate": "INT-compression",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.client_ip_hash",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 430,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L430",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-hash"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.cookie",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 659,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L659",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-hash"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.first",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 368,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L368",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-basic"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.header",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 575,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L575",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-hash"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.ip_hash",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 399,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L399",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-hash"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.least_conn",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 277,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L277",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-basic"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.query",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 494,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L494",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-hash"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.random",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 61,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L61",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-basic"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.random_choose",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 199,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L199",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-basic"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.round_robin",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 331,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L331",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-basic"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.uri_hash",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 461,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L461",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-hash"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.selection_policies.weighted_round_robin",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/selectionpolicies.go",
+      "source_line": 93,
+      "source_sha256": "e349250dacc5ac4bb045efd91364492b75d4aec153e95d7f08f1cf29c4f12ad0",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/selectionpolicies.go#L93",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-balance-basic"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.transport.fastcgi",
+      "component": "fastcgi",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/fastcgi/fastcgi.go",
+      "source_line": 101,
+      "source_sha256": "71deec0fe9fd80b5b9d0cc7c02f036e63a0cde3966179d4a63457b1c1a591ebb",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/fastcgi/fastcgi.go#L101",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-fastcgi-codec",
+        "IMPL-fastcgi-php"
+      ],
+      "integration_gate": "INT-fastcgi",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.transport.http",
+      "component": "proxy-transports",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/httptransport.go",
+      "source_line": 172,
+      "source_sha256": "a07cbb54bef3c8cc21e387c7499f5ba932991059627cd05d825c06ded2220cf9",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/httptransport.go#L172",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-transports-http"
+      ],
+      "integration_gate": "INT-proxy-transports",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.upstreams.a",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/upstreams.go",
+      "source_line": 318,
+      "source_sha256": "8a49b5646a55af8e7be96ff2af9af9d7a9540c1dbed1f0511fc9495515303b24",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/upstreams.go#L318",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-dns"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.upstreams.multi",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/upstreams.go",
+      "source_line": 472,
+      "source_sha256": "8a49b5646a55af8e7be96ff2af9af9d7a9540c1dbed1f0511fc9495515303b24",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/upstreams.go#L472",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-dns"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "http.reverse_proxy.upstreams.srv",
+      "component": "proxy-upstreams",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddyhttp/reverseproxy/upstreams.go",
+      "source_line": 86,
+      "source_sha256": "8a49b5646a55af8e7be96ff2af9af9d7a9540c1dbed1f0511fc9495515303b24",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddyhttp/reverseproxy/upstreams.go#L86",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-proxy-upstreams-dns"
+      ],
+      "integration_gate": "INT-proxy-upstreams",
+      "verified_profiles": []
+    },
+    {
+      "id": "pki",
+      "component": "pki-acme-server",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddypki/pki.go",
+      "source_line": 50,
+      "source_sha256": "bf6a672d7bdc6ffdfff2bf4742d9d5e03d4f93436efa4983f97fde5ab16076b9",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddypki/pki.go#L50",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-pki-acme-server-identity",
+        "IMPL-pki-acme-server-trust",
+        "IMPL-pki-acme-server-acme-server"
+      ],
+      "integration_gate": "INT-pki-acme-server",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/tls.go",
+      "source_line": 160,
+      "source_sha256": "d63bb6f20bf51628617982ccb40b76bd56849feecb58a11a0a2414b367592ff8",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/tls.go#L160",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-loaders",
+        "IMPL-tls-handshake-policies",
+        "IMPL-tls-handshake-client-auth",
+        "IMPL-tls-handshake-tickets",
+        "IMPL-tls-handshake-ech"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ca_pool.source.combined",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/capools.go",
+      "source_line": 842,
+      "source_sha256": "7475c80541566ebc7217f629029835224a281a4d1f84fd599f1e96f33c6b704b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/capools.go#L842",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ca_pool.source.file",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/capools.go",
+      "source_line": 139,
+      "source_sha256": "7475c80541566ebc7217f629029835224a281a4d1f84fd599f1e96f33c6b704b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/capools.go#L139",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ca_pool.source.http",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/capools.go",
+      "source_line": 652,
+      "source_sha256": "7475c80541566ebc7217f629029835224a281a4d1f84fd599f1e96f33c6b704b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/capools.go#L652",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ca_pool.source.inline",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/capools.go",
+      "source_line": 63,
+      "source_sha256": "7475c80541566ebc7217f629029835224a281a4d1f84fd599f1e96f33c6b704b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/capools.go#L63",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ca_pool.source.pki_intermediate",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/capools.go",
+      "source_line": 309,
+      "source_sha256": "7475c80541566ebc7217f629029835224a281a4d1f84fd599f1e96f33c6b704b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/capools.go#L309",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ca_pool.source.pki_root",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/capools.go",
+      "source_line": 224,
+      "source_sha256": "7475c80541566ebc7217f629029835224a281a4d1f84fd599f1e96f33c6b704b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/capools.go#L224",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ca_pool.source.storage",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/capools.go",
+      "source_line": 398,
+      "source_sha256": "7475c80541566ebc7217f629029835224a281a4d1f84fd599f1e96f33c6b704b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/capools.go#L398",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ca_pool.source.system",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/capools.go",
+      "source_line": 791,
+      "source_sha256": "7475c80541566ebc7217f629029835224a281a4d1f84fd599f1e96f33c6b704b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/capools.go#L791",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.certificates.automate",
+      "component": "certificate-automation",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/tls.go",
+      "source_line": 1120,
+      "source_sha256": "d63bb6f20bf51628617982ccb40b76bd56849feecb58a11a0a2414b367592ff8",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/tls.go#L1120",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-certificate-automation-scheduler"
+      ],
+      "integration_gate": "INT-certificate-automation",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.certificates.load_files",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/fileloader.go",
+      "source_line": 56,
+      "source_sha256": "a048613359fc157272c7e52a463ec9489a49bd73430059bb1dcda26bca933353",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/fileloader.go#L56",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-loaders"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.certificates.load_folders",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/folderloader.go",
+      "source_line": 42,
+      "source_sha256": "3918bb9d2b824d3463e44787bc8cb3dc87defd5525a16c3319956af1aaa57da1",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/folderloader.go#L42",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-loaders"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.certificates.load_pem",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/pemloader.go",
+      "source_line": 55,
+      "source_sha256": "2e2824155caefc7a07d6efbfe0a8c00fbaa51ee12d38c68742758ee41dedb930",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/pemloader.go#L55",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-loaders"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.certificates.load_storage",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/storageloader.go",
+      "source_line": 47,
+      "source_sha256": "5e1315f61a31c7ae98c4ed4f251d5fba13bb8d26011ad437fcc0ef3432d4b81f",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/storageloader.go#L47",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-loaders"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.client_auth.verifier.leaf",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/connpolicy.go",
+      "source_line": 988,
+      "source_sha256": "acc8dd9cab4562a9f3360de1a02e821b783f08fb91f8e57f5eba7df4d70caa66",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/connpolicy.go#L988",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.ech.publishers.dns",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/ech.go",
+      "source_line": 820,
+      "source_sha256": "9ce43cdb9617e56615787a972dde41d81e7c85621a0000d96dbe9b8e9251d912",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/ech.go#L820",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-ech"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.get_certificate.http",
+      "component": "certificate-automation",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/certmanagers.go",
+      "source_line": 116,
+      "source_sha256": "31172e66b39475a3137d189d050c46a152036e17c996881a791291d703e64007",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/certmanagers.go#L116",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-certificate-automation-managers"
+      ],
+      "integration_gate": "INT-certificate-automation",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.get_certificate.tailscale",
+      "component": "certificate-automation",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/certmanagers.go",
+      "source_line": 35,
+      "source_sha256": "31172e66b39475a3137d189d050c46a152036e17c996881a791291d703e64007",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/certmanagers.go#L35",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-certificate-automation-managers"
+      ],
+      "integration_gate": "INT-certificate-automation",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.handshake_match.local_ip",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/matchers.go",
+      "source_line": 451,
+      "source_sha256": "b7c64cd560874b364cca5d0ad0ff274cc89eeb97e5ae753d0646075ad31e0f0a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/matchers.go#L451",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-policies"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.handshake_match.not",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/matchers.go",
+      "source_line": 569,
+      "source_sha256": "b7c64cd560874b364cca5d0ad0ff274cc89eeb97e5ae753d0646075ad31e0f0a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/matchers.go#L569",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-policies"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.handshake_match.remote_ip",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/matchers.go",
+      "source_line": 327,
+      "source_sha256": "b7c64cd560874b364cca5d0ad0ff274cc89eeb97e5ae753d0646075ad31e0f0a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/matchers.go#L327",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-policies"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.handshake_match.sni",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/matchers.go",
+      "source_line": 55,
+      "source_sha256": "b7c64cd560874b364cca5d0ad0ff274cc89eeb97e5ae753d0646075ad31e0f0a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/matchers.go#L55",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-policies"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.handshake_match.sni_regexp",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/matchers.go",
+      "source_line": 275,
+      "source_sha256": "b7c64cd560874b364cca5d0ad0ff274cc89eeb97e5ae753d0646075ad31e0f0a",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/matchers.go#L275",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-policies"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.issuance.acme",
+      "component": "certificate-automation",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/acmeissuer.go",
+      "source_line": 124,
+      "source_sha256": "822ce2322698534fdbf2dc0e5c59412ed6beb3a5d632d3ee40b31eca05151191",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/acmeissuer.go#L124",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-certificate-automation-acme"
+      ],
+      "integration_gate": "INT-certificate-automation",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.issuance.internal",
+      "component": "certificate-automation",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/internalissuer.go",
+      "source_line": 62,
+      "source_sha256": "1b2a8198520e3f1adf7a8f4fecc04e0fd0a16077292e960f56cd0212c0b2da87",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/internalissuer.go#L62",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-certificate-automation-issuers"
+      ],
+      "integration_gate": "INT-certificate-automation",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.issuance.zerossl",
+      "component": "certificate-automation",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/zerosslissuer.go",
+      "source_line": 71,
+      "source_sha256": "f52219a5a061964a7d36d47e5b27bd7b11eb2e7ef2ca76a0347ba24fb263eb3b",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/zerosslissuer.go#L71",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-certificate-automation-issuers"
+      ],
+      "integration_gate": "INT-certificate-automation",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.leaf_cert_loader.file",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/leaffileloader.go",
+      "source_line": 39,
+      "source_sha256": "83d5eff4c1f6c834bae2bcd0288c2c90203455d37a826eeb4d9766ad087128a8",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/leaffileloader.go#L39",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.leaf_cert_loader.folder",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/leaffolderloader.go",
+      "source_line": 42,
+      "source_sha256": "04c4fa549ab4d34691b0496d32580366d13d8f37b2482c502178ce1fd8b16243",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/leaffolderloader.go#L42",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.leaf_cert_loader.pem",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/leafpemloader.go",
+      "source_line": 51,
+      "source_sha256": "88a78097438463b73853ff9fc4cca6f755ff4b5fe1934cf18cdf5921a81c2303",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/leafpemloader.go#L51",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.leaf_cert_loader.storage",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/leafstorageloader.go",
+      "source_line": 51,
+      "source_sha256": "6949b8756ebeb99795d36e71ee21a59872424d1a702a730d045347508ceba775",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/leafstorageloader.go#L51",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-client-auth"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.permission.http",
+      "component": "certificate-automation",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/ondemand.go",
+      "source_line": 97,
+      "source_sha256": "c3b9d8626b7a03618ead1f2bf90d678badebedb054b58f1d847aa5c8d8be7336",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/ondemand.go#L97",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-certificate-automation-managers"
+      ],
+      "integration_gate": "INT-certificate-automation",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.stek.distributed",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/distributedstek/distributedstek.go",
+      "source_line": 65,
+      "source_sha256": "69c9024ca4d840bd553f3ae31da0b80f51f1a8879022837464efe3d47295707d",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/distributedstek/distributedstek.go#L65",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-tickets"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    },
+    {
+      "id": "tls.stek.standard",
+      "component": "tls-handshake",
+      "registry_kind": "runtime_module",
+      "source_file": "modules/caddytls/standardstek/stek.go",
+      "source_line": 39,
+      "source_sha256": "37522fd371b0f9f52cd78b4ae515bba58ec22184927347f365b1c8e60120bd34",
+      "source_url": "https://github.com/caddyserver/caddy/blob/0d98caea58f794f88e709b1bef2880996a471bca/modules/caddytls/standardstek/stek.go#L39",
+      "package": "github.com/caddyserver/caddy/v2",
+      "version": "v2.11.9",
+      "rust_support": "not_started",
+      "implementation_tasks": [
+        "IMPL-tls-handshake-tickets"
+      ],
+      "integration_gate": "INT-tls-handshake",
+      "verified_profiles": []
+    }
+  ],
+  "support_profiles": [],
+  "source_only_ids": [
+    "tls.client_auth.verifier.dummy"
+  ]
+}

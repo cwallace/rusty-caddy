@@ -2,6 +2,8 @@
 
 The goal is a Rust implementation of Caddy. This sequence keeps each increment independently runnable and testable; it is not a promise of dates or complete ecosystem compatibility.
 
+The [implementation program](plan/README.md) now supplies the detailed subsystem map, dependency graph, agent packets, and verification gates. The numbered milestones below remain capability checkpoints. Shared module/configuration/reload, middleware/body ownership, and interface foundations must begin before the proxy and TLS milestones; they are prerequisites rather than work postponed until milestone 4. Pure adapter work and independent component specifications can proceed concurrently.
+
 ## 0. Foundation
 
 - [x] Apache-2.0 license, upstream attribution, and pinned source reference.
@@ -48,7 +50,7 @@ Exit: automated staging/interoperability coverage and operational recovery plans
 
 ## 4. Configuration lifecycle and ecosystem
 
-- [ ] Transactional reload: provision candidate state, preserve old state on errors, drain old requests.
+- [ ] Characterized reload: provision/start/publish candidate generations, preserve serving behavior on failure, drain old requests, and account for local/remote admin and resource side effects.
 - [ ] Secure admin API with origin/host/access policy and persistence semantics.
 - [ ] Caddyfile lexer/parser/adapter fixtures, then named handler registry and extension APIs.
 - [ ] Static files, headers, redirects, rewrites, encoding, logging/metrics integrations.
