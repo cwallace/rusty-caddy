@@ -1,0 +1,15 @@
+Rusty Caddy
+Copyright 2026 Rusty Caddy contributors
+
+This experimental Rust reimplementation is based on Caddy's documented
+configuration interfaces and behavior. It is an independent project and is
+not affiliated with or endorsed by the Caddy project.
+
+Upstream: https://github.com/caddyserver/caddy
+Copyright 2015 Matthew Holt and The Caddy Authors
+Licensed under the Apache License, Version 2.0.
+Reference revision: v2.11.9 (0d98caea58f794f88e709b1bef2880996a471bca)
+
+The Rust implementation and compatibility fixtures are newly authored.
+No upstream Go source files are distributed in this repository.
+Caddy's name and trademarks belong to their respective owners.

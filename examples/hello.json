@@ -1,0 +1,24 @@
+{
+  "admin": { "disabled": true },
+  "apps": {
+    "http": {
+      "servers": {
+        "hello": {
+          "listen": ["127.0.0.1:8080"],
+          "automatic_https": { "disable": true },
+          "routes": [
+            {
+              "handle": [
+                {
+                  "handler": "static_response",
+                  "headers": { "X-Project": ["rusty-caddy"] },
+                  "body": "Hello from Rusty Caddy!\n"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

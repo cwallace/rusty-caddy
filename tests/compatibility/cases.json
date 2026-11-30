@@ -1,0 +1,81 @@
+[
+  {
+    "name": "literal response on all paths and methods",
+    "routes": [{"handle": [{"handler": "static_response", "body": "Hello from Rust!\n"}]}],
+    "requests": [{"path": "/"}, {"path": "/missing?q=1"}, {"method": "HEAD"}, {"method": "POST"}, {"method": "OPTIONS"}]
+  },
+  {
+    "name": "custom status and repeated headers",
+    "routes": [{"handle": [{"handler": "static_response", "status_code": 201, "body": "created", "headers": {"X-Tag": ["one", "two"], "Content-Type": ["text/custom"]}}]}],
+    "requests": [{"headers": ["x-tag", "content-type"]}, {"method": "HEAD", "headers": ["x-tag", "content-type"]}]
+  },
+  {
+    "name": "string status",
+    "routes": [{"handle": [{"handler": "static_response", "status_code": "404", "body": "missing"}]}],
+    "requests": [{}]
+  },
+  {
+    "name": "JSON object",
+    "routes": [{"handle": [{"handler": "static_response", "body": "{\"ready\":true}"}]}],
+    "requests": [{}]
+  },
+  {
+    "name": "JSON array",
+    "routes": [{"handle": [{"handler": "static_response", "body": "[1,2]"}]}],
+    "requests": [{}]
+  },
+  {
+    "name": "empty JSON object uses plain text",
+    "routes": [{"handle": [{"handler": "static_response", "body": "{}"}]}],
+    "requests": [{}]
+  },
+  {
+    "name": "empty JSON array uses plain text",
+    "routes": [{"handle": [{"handler": "static_response", "body": "[]"}]}],
+    "requests": [{}]
+  },
+  {
+    "name": "empty response",
+    "routes": [{"handle": [{"handler": "static_response"}]}],
+    "requests": [{}, {"method": "HEAD"}]
+  },
+  {
+    "name": "no content suppresses body",
+    "routes": [{"handle": [{"handler": "static_response", "status_code": 204, "body": "hidden"}]}],
+    "requests": [{}, {"method": "HEAD"}]
+  },
+  {
+    "name": "not modified suppresses body and content type",
+    "routes": [{"handle": [{"handler": "static_response", "status_code": 304, "body": "hidden"}]}],
+    "requests": [{}]
+  },
+  {
+    "name": "ordered method matching",
+    "routes": [
+      {"match": [{"method": ["POST", "PATCH"]}, {"method": ["DELETE"]}], "handle": [{"handler": "static_response", "body": "write"}]},
+      {"match": [{"method": ["GET"]}], "handle": [{"handler": "static_response", "body": "read"}]},
+      {"handle": [{"handler": "static_response", "body": "fallback"}]}
+    ],
+    "requests": [{}, {"method": "HEAD"}, {"method": "POST"}, {"method": "PATCH"}, {"method": "DELETE"}]
+  },
+  {
+    "name": "unmatched route is empty 200",
+    "routes": [{"match": [{"method": ["POST"]}], "handle": [{"handler": "static_response", "body": "post"}]}],
+    "requests": [{}, {"method": "HEAD"}]
+  },
+  {
+    "name": "empty method matcher",
+    "routes": [{"match": [{"method": []}], "handle": [{"handler": "static_response", "body": "unreachable"}]}],
+    "requests": [{}]
+  },
+  {
+    "name": "empty matcher set",
+    "routes": [{"match": [{}], "handle": [{"handler": "static_response", "body": "matched"}]}],
+    "requests": [{}]
+  },
+  {
+    "name": "unicode body",
+    "routes": [{"handle": [{"handler": "static_response", "body": "Hello, 世界 🦀\n"}]}],
+    "requests": [{}, {"method": "HEAD"}]
+  }
+]

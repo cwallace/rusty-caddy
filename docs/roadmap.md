@@ -1,0 +1,63 @@
+# Roadmap
+
+The goal is a Rust implementation of Caddy. This sequence keeps each increment independently runnable and testable; it is not a promise of dates or complete ecosystem compatibility.
+
+## 0. Foundation
+
+- [x] Apache-2.0 license, upstream attribution, and pinned source reference.
+- [x] Research-backed migration decisions and explicit compatibility contract.
+- [x] Rust workspace, locked dependencies, pinned stable toolchain, unsafe-code prohibition.
+- [x] Strict JSON validation, method routes, literal responses, multiple HTTP/1 listeners.
+- [x] Graceful shutdown, bounded drain, and listener startup rollback.
+- [x] Rust tests and a reproducible differential harness against Caddy.
+- [x] CI definitions for formatting, Clippy, documentation, platform tests, differential checks, and dependency auditing.
+
+Exit: example serves successfully, all required checks pass, and unsupported settings fail clearly. This milestone is a development preview.
+
+## 1. Routing and resource boundaries
+
+- [ ] Inventory upstream matcher semantics: exact/glob/escaped paths, hosts, methods, and matcher-set composition.
+- [ ] Add matchers one at a time with differential cases for normalization, percent encoding, case, and ordering.
+- [ ] Add configurable connection limits, header size/read deadlines, idle timeouts, and bounded request handling.
+- [ ] Add structured access logs and basic operational metrics.
+- [ ] Add config/matcher fuzzing, framing/keepalive adversarial tests, cancellation tests, and load baselines.
+
+Exit: documented supported routing agrees with upstream fixtures; limits and malformed traffic are tested; measurements are reproducible.
+
+## 2. Reverse proxy
+
+- [ ] Record a stack decision comparing Hyper/Tower and Pingora against our actual requirements.
+- [ ] Streaming uploads/downloads, shared connection pools, timeouts, cancellation, and backpressure.
+- [ ] Header forwarding, hop-by-hop filtering, forwarding trust rules, and upstream Host semantics.
+- [ ] Explicit retry policy, including protection against replaying non-idempotent requests.
+- [ ] Request-smuggling, unread-body, connection-reuse, disconnect, and upstream-failure regressions.
+- [ ] Expand oracle tests to an isolated upstream server; benchmark realistic payload/concurrency distributions.
+
+Exit: the supported proxy contract is verified end to end, memory stays bounded under slow peers, and failures do not contaminate reused connections.
+
+## 3. TLS and automatic HTTPS
+
+- [ ] Evaluate rustls and maintained ACME clients; document crypto and unsafe dependency boundaries.
+- [ ] Static certificates, SNI/ALPN, HTTP/2, secure defaults, and handshake limits.
+- [ ] Certificate persistence, issuance policy, ACME staging, renewal, rate limiting, and concurrent storage access.
+- [ ] Test expiration, renewal failure, restarts, storage failure, and fallback behavior without issuing production certificates.
+
+Exit: automated staging/interoperability coverage and operational recovery plans pass; no production certificate side effects are required for tests.
+
+## 4. Configuration lifecycle and ecosystem
+
+- [ ] Transactional reload: provision candidate state, preserve old state on errors, drain old requests.
+- [ ] Secure admin API with origin/host/access policy and persistence semantics.
+- [ ] Caddyfile lexer/parser/adapter fixtures, then named handler registry and extension APIs.
+- [ ] Static files, headers, redirects, rewrites, encoding, logging/metrics integrations.
+- [ ] HTTP/3, advanced transports, and remaining standard modules after their prerequisites.
+
+Exit: feature-specific upstream parity is demonstrated; plugin/source compatibility and intentional differences remain documented.
+
+## 5. Production qualification
+
+- [ ] Independent protocol/security review, fuzz corpus, extended soak/load runs, and dependency/license review.
+- [ ] Complete operational docs, build/release provenance, upgrades, and rollback procedures.
+- [ ] Authorized sanitized replay, canary thresholds, and rollback drills against the Go deployment.
+
+Exit: explicitly defined workloads and configurations meet agreed correctness, availability, and resource targets. A production replacement claim requires evidence beyond passing this repository's initial fixtures.
